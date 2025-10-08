@@ -1,0 +1,80 @@
+<div class="auth-container signup">
+  <h2>🌾 Join the KrushiSetu Family</h2>
+
+  <form action="/signup" method="POST">
+    <!-- Username -->
+    <input type="text" 
+      name="username"  
+      placeholder="👤 Full Name || Username" 
+      value="<%= old.username || '' %>" 
+      required
+    >
+
+
+    <!-- Mobile -->
+    <input 
+      type="text" 
+      name="mobile" 
+      placeholder="📱 Mobile Number" 
+      value="<%= old?.mobile || '' %>" 
+      required
+    >
+
+    <!-- Email -->
+    <input 
+      type="email" 
+      name="email" 
+      placeholder="✉️ Email (optional)" 
+      value="<%= old?.email || '' %>"
+    >
+
+    <!-- City -->
+    <input 
+      type="text" 
+      name="city" 
+      placeholder="🏡 Village / City" 
+      value="<%= old?.city || '' %>" 
+      required
+    >
+
+    <!-- Password -->
+    <input 
+      type="password" 
+      name="password" 
+      placeholder="🔒 Password" 
+      required
+    >
+
+    <!-- Confirm Password -->
+    <input 
+      type="password" 
+      name="confirm_password" 
+      placeholder="🔒 Confirm Password" 
+      required
+    >
+
+    <!-- Role -->
+    <div class="mb-3">
+      <label for="role" class="form-label">Select Role</label>
+      <select class="form-select" name="role" required>
+        <option value="farmer" <%= old?.role === 'farmer' ? 'selected' : '' %>>👨‍🌾 Farmer</option>
+        <option value="customer" <%= old?.role === 'customer' ? 'selected' : '' %>>🛒 Customer</option>
+      </select>
+    </div>
+
+    <!-- Terms -->
+    <div class="mb-3">
+      <input 
+        type="checkbox" 
+        name="terms" 
+        <%= old?.terms ? 'checked' : '' %> 
+        required
+      >
+      <label>I agree to the Terms & Conditions</label>
+    </div>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p>Already have an account? <a href="/login">Login</a></p>
+</div>

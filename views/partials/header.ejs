@@ -1,0 +1,12 @@
+<header style="background:#4CAF50; color:white; padding:12px; display:flex; justify-content:space-between;">
+    <h2>🌾 KrushiSetu</h2>
+    <div>
+        <form method="get">
+            <select name="lang" onchange="this.form.submit()">
+                <option value="en" <% if(locale==='en'){ %>selected<% } %>>EN</option>
+                <option value="hi" <% if(locale==='hi'){ %>selected<% } %>>HI</option>
+                <option value="mr" <% if(locale==='mr'){ %>selected<% } %>>MR</option>
+            </select>
+        </form>
+    </div>
+</header>

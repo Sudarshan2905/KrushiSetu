@@ -1,0 +1,40 @@
+<div class="flash-container">
+
+  <% if (success_msg.length > 0) { %>
+    <% success_msg.forEach(msg => { %>
+      <div class="alert alert-success" role="alert">
+        🌿 <%= msg %>
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <% if (error_msg.length > 0) { %>
+    <% error_msg.forEach(msg => { %>
+      <div class="alert alert-danger" role="alert">
+        ❌ <%= msg %>
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <% if (warning_msg.length > 0) { %>
+    <% warning_msg.forEach(msg => { %>
+      <div class="alert alert-warning" role="alert">
+        ⚠️ <%= msg %>
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+      </div>
+    <% }) %>
+  <% } %>
+
+</div>
+
+<script>
+  // Auto hide flash messages after 4 seconds
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(alert => {
+      alert.style.animation = 'fadeOut 0.5s forwards';
+      setTimeout(() => alert.remove(), 500);
+    });
+  }, 5000);
+</script>

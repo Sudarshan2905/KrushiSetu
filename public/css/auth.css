@@ -1,0 +1,96 @@
+.auth-container {
+  width: 90%;            /* almost full width on mobile */
+  max-width: 500px;      /* wider for tablets/desktops */
+  margin: 50px auto;     /* top/bottom spacing */
+  background: #ffffff;
+  padding: 40px 30px;    /* more padding for comfort */
+  border-radius: 20px;   /* rounded corners */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+.signup{
+  width: 90%;            /* almost full width on mobile */
+  max-width: 600px;      /* wider for tablets/desktops */
+  margin: 50px auto;     /* top/bottom spacing */
+  background: #ffffff;
+  padding: 40px 30px;    /* more padding for comfort */
+  border-radius: 20px;   /* rounded corners */
+  box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+}
+
+.auth-container h2 {
+  color: #2e7d32;
+  margin-bottom: 25px;
+  font-size: 22px;
+}
+
+.auth-container input,
+.auth-container select {
+  width: 100%;
+  padding: 14px;           /* taller input for easier tapping */
+  margin: 10px 0;          /* more spacing */
+  border-radius: 12px;     
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.auth-container select {
+  appearance: none;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+
+.auth-container button {
+  width: 100%;
+  background: #4caf50;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 12px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+.auth-container button:hover {
+  background: #43a047;
+}
+
+.auth-container .mb-3 {
+  text-align: left;
+  margin-top: 12px;
+}
+
+.auth-container label {
+  font-weight: 500;
+  font-size: 15px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.auth-container input[type="checkbox"] {
+  width: auto;
+  margin-right: 10px;
+  transform: scale(1.2);  /* bigger checkbox for tapping */
+  cursor: pointer;
+}
+
+.auth-container a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
+
+.auth-container p {
+  margin-top: 15px;
+  font-size: 15px;
+}

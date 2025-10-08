@@ -1,0 +1,75 @@
+.main-navbar {
+  background: linear-gradient(90deg, #2E7D32, #4CAF50);
+  padding: 8px 20px;
+  border-bottom: 2px solid #C8E6C9;
+}
+
+.navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 1.5rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.brand-text {
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.navbar-toggler {
+  border-color: #C8E6C9;
+}
+
+.navbar-toggler-icon {
+  background-color: #C8E6C9;
+  border-radius: 4px;
+}
+
+.nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+  margin: 0 8px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 6px 14px;
+  transition: all 0.3s ease;
+}
+
+.navbar-logo {
+  width: 45px;
+  height: 45px;
+  vertical-align: middle;
+}
+
+.nav-link:hover {
+  border-color: #C8E6C9;
+  background-color: #ffffff;
+  color: #2E7D32 !important;
+}
+
+/* Language Switch */
+.language-switch {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.language-switch a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0 3px;
+}
+
+.language-switch a.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .nav-link {
+    margin: 5px 0;
+    display: block;
+    text-align: center;
+  }
+}

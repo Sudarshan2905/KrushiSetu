@@ -1,0 +1,15 @@
+# Node modules
+node_modules/
+
+# Env variables
+.env
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Optional: uploaded files or temp folders
+uploads/
+temp/
