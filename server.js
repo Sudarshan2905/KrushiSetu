@@ -13,33 +13,35 @@ const connectDB = require('./config/db');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🟢 Database connection
+// 🟢 Connect to MongoDB
 connectDB();
 
-// 🟢 EJS setup
+// 🟢 EJS + Layout Setup
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
 app.set('layout', 'includes/boilerplate'); // default layout
 
-// 🟢 Session + Flash setup (7 days persistence)
-app.use(session({
-  secret: process.env.SESSION_SECRET || 'krushi-secret-key', // use .env for real secret
-  resave: false,
-  saveUninitialized: false,
-  store: MongoStore.create({
-    mongoUrl: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/krushisetu',
-    ttl: 7 * 24 * 60 * 60 // session expiry (7 days)
-  }),
-  cookie: {
-    maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days in ms
-    httpOnly: true,
-    secure: false // true only if using HTTPS
-  }
-}));
+// 🟢 Session + Flash Messages (stored in MongoDB)
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET || 'krushi-secret-key', // secure this in .env
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/krushisetu',
+      ttl: 7 * 24 * 60 * 60 // session expiry = 7 days
+    }),
+    cookie: {
+      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      httpOnly: true,
+      secure: false // change to true when using HTTPS
+    }
+  })
+);
 
 app.use(flash());
 
-// 🟢 Global variables for flash messages + logged user
+// 🟢 Middleware to make flash + user data available in all EJS views
 app.use((req, res, next) => {
   res.locals.success_msg = req.flash('success_msg') || [];
   res.locals.error_msg = req.flash('error_msg') || [];
@@ -48,29 +50,31 @@ app.use((req, res, next) => {
   next();
 });
 
-// 🟢 Middleware setup
+// 🟢 Parsers and Cookie setup
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(bodyParser.json());
 app.use(cookieParser());
 
-// 🟢 Internationalization + static
+// 🟢 i18n (Multilanguage) + Static files + Layouts
 app.use(i18n.init);
 app.use(express.static(path.join(__dirname, 'public')));
-app.use(expressLayouts);
+app.use(expressLayouts); // moved above routes ✅
 
 // 🟢 Routes
 app.use('/', require('./routes/index'));
-app.use('/market', require('./routes/market'));
+app.use('/marketplace', require('./routes/marketRoutes'));
 app.use('/news', require('./routes/news'));
 app.use('/schemes', require('./routes/schemes'));
 app.use('/chat', require('./routes/chat'));
 app.use('/', require('./routes/auth')); // login/signup/logout routes
 
-// 🟢 404 page
-app.use((req, res) => res.status(404).render('error'));
+// 🟢 404 (Not Found)
+app.use((req, res) => {
+  res.status(404).render('error', { title: 'Page Not Found - KrushiSetu' });
+});
 
-// 🟢 Server start
+// 🟢 Start Server
 app.listen(PORT, () => {
   console.log(`🚜 KrushiSetu running at http://localhost:${PORT}`);
-  console.log('MongoDB session storage active 🌱');
+  console.log('🌱 MongoDB + Session store active and healthy');
 });

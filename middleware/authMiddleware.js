@@ -17,5 +17,21 @@ module.exports = {
 exports.ensureFarmer = (req, res, next) => {
   if (req.session.user && req.session.user.role === 'farmer') return next();
   req.flash('warning_msg', 'Access restricted to farmers only.');
-  res.redirect('/');
+  res.redirect('/marketplace');
+};
+
+exports.ensureFarmer = (req, res, next) => {
+  if (!req.session.user || req.session.user.role !== 'farmer') {
+    req.flash('error_msg', 'Only farmers can access this page!');
+    return res.redirect('/login');
+  }
+  next();
+};
+
+exports.ensureCustomer = (req, res, next) => {
+  if (!req.session.user || req.session.user.role !== 'customer') {
+    req.flash('error_msg', 'Only customers can access this page!');
+    return res.redirect('/login');
+  }
+  next();
 };

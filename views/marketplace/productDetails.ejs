@@ -1,0 +1,32 @@
+
+
+<div class="product-details">
+  <img src="<%= product.image %>" alt="<%= product.productName %>">
+
+  <div class="details">
+    <h2><%= product.productName %></h2> 
+        <% if (product.description) { %>
+            <strong><%= product.description %></strong>
+        <% } %>
+    <p><strong> Farmer : </strong> <%= product.farmer.username %> </p>
+    <p><strong> City : </strong> <%= product.farmer.city %>
+    <p><strong> Category : </strong> <%= product.category %></p>
+    <p><strong> Quantity : </strong> <%= product.quantity %> <%= product.unit %></p>
+    <p><strong> Price : </strong> ₹<%= product.price %> / <%= product.unit %></p>
+
+    
+    
+
+    <% if (user && user.role === 'customer') { %>
+      <form action="/marketplace/add-to-cart/<%= product._id %>" method="POST">
+        <button type="submit" class="btn btn-success">🛒 Add to Cart</button>
+      </form>
+    <% } else if (!user) { %>
+      <a href="/login" class="btn btn-primary">Login to Add to Cart</a>
+    <% } else { %>
+      <p class="text-muted">Farmers cannot add to cart.</p>
+    <% } %>
+  </div>
+</div>
+
+

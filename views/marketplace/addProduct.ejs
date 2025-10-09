@@ -1,0 +1,39 @@
+
+
+<div class="auth-container">
+  <h2>🌾➕ Add New Product</h2> <!-- New emoji 🌾➕ for farmer theme -->
+
+  <form action="/marketplace/add" method="POST" enctype="multipart/form-data">
+
+    <input type="text" name="productName" placeholder="Product Name" required>
+
+    <textarea name="description" placeholder="Enter Description" required></textarea>
+
+    <select name="category" required>
+      <option value="" disabled selected>Select Category</option>
+      <option value="Vegetables">Vegetables</option>
+      <option value="Fruits">Fruits</option>
+      <option value="Grains">Grains</option>
+      <option value="Dairy">Dairy</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+    <select name="unit">
+      <option value="kg">kg</option>
+      <option value="litre">litre</option>
+      <option value="dozen">dozen</option>
+      <option value="piece">piece</option>
+      <option value="quintal">quintal</option>
+    </select>
+
+    <input type="number" name="price" placeholder="Price (₹)" min="1" required>
+
+    <input type="file" name="image" accept="image/*" required>
+
+    <button type="submit" class="btn-add">Add Product</button>
+  </form>
+</div>
+
+

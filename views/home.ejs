@@ -1,41 +1,42 @@
 <div class="greeting">👋 Namaste, <%= username %>!</div>
 
 <div class="modules-grid">
-  <div class="module-card">
+  <div class="module-card" onclick="window.location.href='/marketplace'" style="cursor:pointer;">
     <div class="icon">🛒</div>
     <h5>Marketplace</h5>
     <p>Sell & buy fresh farm produce directly.</p>
   </div>
 
   <% if (role === 'farmer') { %>
-    <div class="module-card">
+    <div class="module-card" onclick="window.location.href='/news'" style="cursor:pointer;">
       <div class="icon">📰</div>
       <h5>News</h5>
       <p>Latest agriculture updates & advisories.</p>
     </div>
 
-    <div class="module-card">
+    <div class="module-card" onclick="window.location.href='/schemes'" style="cursor:pointer;">
       <div class="icon">📜</div>
       <h5>Govt Schemes</h5>
       <p>Find government support & subsidies.</p>
     </div>
 
-    <div class="module-card">
+    <div class="module-card" onclick="window.location.href='/krushimitra'" style="cursor:pointer;">
       <div class="icon">🤖</div>
       <h5>KrushiMitra</h5>
       <p>Your AI buddy for crop advice & quick farming help.</p>
     </div>
 
-    <div class="module-card">
+    <div class="module-card" onclick="window.location.href='/sidebusiness'" style="cursor:pointer;">
       <div class="icon">💡</div>
       <h5>Side Business</h5>
       <p>Ideas for extra income beyond farming.</p>
     </div>
 
-    <div class="module-card">
+    <div class="module-card" onclick="window.location.href='/kisantalk'" style="cursor:pointer;">
       <div class="icon">🤝💬</div>
       <h5>KisanTalk</h5>
       <p>Chat & share with fellow farmers grow together.</p>
     </div>
   <% } %>
 </div>
+

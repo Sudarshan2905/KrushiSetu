@@ -1,50 +1,88 @@
+/* Navbar container */
 .main-navbar {
   background: linear-gradient(90deg, #2E7D32, #4CAF50);
   padding: 8px 20px;
   border-bottom: 2px solid #C8E6C9;
 }
 
+/* Brand */
 .navbar-brand {
   color: #fff !important;
   font-weight: 700;
   font-size: 1.5rem;
   font-family: 'Poppins', sans-serif;
-}
-
-.brand-text {
-  font-weight: 600;
-  margin-left: 4px;
-}
-
-.navbar-toggler {
-  border-color: #C8E6C9;
-}
-
-.navbar-toggler-icon {
-  background-color: #C8E6C9;
-  border-radius: 4px;
-}
-
-.nav-link {
-  color: #ffffff !important;
-  font-weight: 500;
-  margin: 0 8px;
-  border: 1.5px solid transparent;
-  border-radius: 10px;
-  padding: 6px 14px;
-  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .navbar-logo {
   width: 45px;
   height: 45px;
-  vertical-align: middle;
+}
+
+/* Nav links */
+.navbar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* center nav links */
+  gap: 10px;
+}
+
+.nav-link {
+  color: #fff !important;
+  font-weight: 500;
+  margin: 0 5px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  padding: 6px 14px;
+  transition: all 0.3s ease;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .nav-link:hover {
   border-color: #C8E6C9;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #2E7D32 !important;
+}
+
+/* Buttons inside nav */
+.navbar-nav .btn {
+  padding: 5px 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border-radius: 10px;
+}
+
+/* Logout/Login/Signup buttons color */
+.btn-outline-success {
+  border-color: #C8E6C9;
+  color: #fff;
+}
+.btn-outline-success:hover {
+  background-color: #fff;
+  color: #2E7D32;
+}
+
+.btn-outline-primary {
+  border-color: #C8E6C9;
+  color: #fff;
+}
+.btn-outline-primary:hover {
+  background-color: #fff;
+  color: #2E7D32;
+}
+
+.btn-outline-danger {
+  border-color: #C8E6C9;
+  color: #fff;
+}
+.btn-outline-danger:hover {
+  background-color: #fff;
+  color: #2E7D32;
 }
 
 /* Language Switch */
@@ -54,22 +92,16 @@
   font-size: 0.95rem;
 }
 
-.language-switch a {
-  color: #fff;
-  text-decoration: none;
-  padding: 0 3px;
-}
-
-.language-switch a.active {
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-/* Responsive */
+/* Responsive tweaks */
 @media (max-width: 992px) {
+  .navbar-nav {
+    flex-direction: column;
+    align-items: center;
+  }
   .nav-link {
     margin: 5px 0;
-    display: block;
-    text-align: center;
+  }
+  .language-switch {
+    margin-top: 10px;
   }
 }

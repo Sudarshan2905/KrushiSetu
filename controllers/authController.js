@@ -3,8 +3,6 @@ const User = require('../models/userModel');
 
 const signupSchema = require('../validation/signupValidation');
 
-
-
 // Show signup page
 // Show signup page
 exports.showSignup = (req, res) => {
@@ -70,7 +68,7 @@ exports.signupUser = async (req, res) => {
 
     // 🔹 Save session
     req.session.user = {
-      id: user._id,
+      _id: user._id,
       username: user.username,
       email: user.email,
       mobile: user.mobile,
@@ -114,7 +112,7 @@ exports.loginUser = async (req, res) => {
 
     // Save session
     req.session.user = {
-      id: user._id,
+      _id: user._id,
       username: user.username,
       email: user.email,
       mobile: user.mobile,
@@ -122,8 +120,18 @@ exports.loginUser = async (req, res) => {
       role: user.role
     };
 
-    req.flash('success_msg', `Welcome back, ${user.username}!`);
-    res.redirect('/');
+    // 🔹 Redirect based on role
+    if (user.role === 'customer') {
+      req.flash('success_msg', `Welcome ${user.username}! Redirected to Marketplace.`);
+      return res.redirect('/marketplace');
+    } else if (user.role === 'farmer') {
+      req.flash('success_msg', `Welcome back, ${user.username}!`);
+      return res.redirect('/'); // Home for farmers
+    } else {
+      // Optional: handle other roles
+      return res.redirect('/');
+    }
+
   } catch (err) {
     console.error(err);
     req.flash('error_msg', 'Error logging in. Try again.');
