@@ -50,7 +50,7 @@ exports.addProduct = async (req, res) => {
     }
 
     const { productName, category, quantity, unit, price, description } = req.body;
-    console.log(req.body);
+    // console.log(req.body);
 
     // Handle image upload (default image if none)
     const imagePath = req.file
