@@ -2,7 +2,7 @@
   width: 90%;            /* almost full width on mobile */
   max-width: 500px;      /* wider for tablets/desktops */
   margin: 50px auto;     /* top/bottom spacing */
-  background: #ffffff;
+  background: #ffffff !important;
   padding: 40px 30px;    /* more padding for comfort */
   border-radius: 20px;   /* rounded corners */
   box-shadow: 0 6px 12px rgba(0,0,0,0.1);
@@ -22,7 +22,7 @@
 }
 
 .auth-container h2 {
-  color: #2e7d32;
+  color: #2e7d32 !important;
   margin-bottom: 25px;
   font-size: 22px;
 }
@@ -44,8 +44,8 @@
 }
 
 .auth-container button {
-  width: 100%;
-  background: #4caf50;
+  width: 100% !important;
+  background: #4caf50 !important;
   color: #fff;
   border: none;
   padding: 14px;
@@ -58,7 +58,7 @@
 }
 
 .auth-container button:hover {
-  background: #43a047;
+  background: #3e7c42 !important;
 }
 
 .auth-container .mb-3 {

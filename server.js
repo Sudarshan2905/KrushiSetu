@@ -19,7 +19,7 @@ connectDB();
 // 🟢 EJS + Layout Setup
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-app.set('layout', 'includes/boilerplate'); // default layout
+app.set('layout', 'layouts/boilerplate'); // default layout
 
 // 🟢 Session + Flash Messages (stored in MongoDB)
 app.use(
