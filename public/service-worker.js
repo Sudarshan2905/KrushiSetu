@@ -1,5 +1,5 @@
 // public/service-worker.js
-const CACHE_NAME = "krushisetu-v2";
+const CACHE_NAME = "krushisetu-v3";
 const urlsToCache = [
   "/",
   "/login",
@@ -11,9 +11,11 @@ const urlsToCache = [
   "/css/footer.css",
   "/css/auth.css",
   "/css/market.css",
-  "https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css",
-  "https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+  "/vendor/bootstrap/css/bootstrap.min.css",
+  "/vendor/bootstrap/js/bootstrap.bundle.min.js",
 ];
+
+
 
 // ✅ Install: pre-cache core assets
 self.addEventListener("install", (event) => {

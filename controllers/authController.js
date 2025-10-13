@@ -122,7 +122,7 @@ exports.loginUser = async (req, res) => {
 
     // 🔹 Redirect based on role
     if (user.role === 'customer') {
-      req.flash('success_msg', `Welcome ${user.username}! Redirected to Marketplace.`);
+      req.flash('success_msg', `Dear ${user.username}! Welcome to our Marketplace.`);
       return res.redirect('/marketplace');
     } else if (user.role === 'farmer') {
       req.flash('success_msg', `Welcome back, ${user.username}!`);
