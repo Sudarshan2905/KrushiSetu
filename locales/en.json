@@ -1,5 +1,133 @@
 {
-    "welcome": "Namaste, Shree!",
-    "sell_products": "Sell Your Products",
-    "gov_schemes": "Government Schemes"
+    "navbar": {
+    "home": "Home",
+    "about": "About",
+    "contact": "Contact",
+    "marketplace": "Marketplace",
+    "schemes": "Schemes",
+    "news": "News",
+    "chat": "Chat",
+    "login": "Login",
+    "signup": "Signup",
+    "logout": "Logout",
+    "welcome_user": "Welcome"
+    },
+
+  "footer": {
+    "about_text": "Empowering farmers with technology. Marketplace, guidance, chat services & more.",
+    "connect_with_us": "Connect with us",
+    "rights": "All rights reserved",
+    "developed_by": "Developed by KrushiSetu Team"
+  },
+  "home": {
+    "greeting": "Namaste",
+    
+    "marketplace_title": "Marketplace",
+    "marketplace_desc": "Sell & buy fresh farm produce directly.",
+
+    "news_title": "News",
+    "news_desc": "Latest agriculture updates & advisories.",
+
+    "schemes_title": "Govt Schemes",
+    "schemes_desc": "Find government support & subsidies.",
+
+    "krushimitra_title": "KrushiMitra",
+    "krushimitra_desc": "Your AI buddy for crop advice & quick farming help.",
+
+    "sidebusiness_title": "Side Business",
+    "sidebusiness_desc": "Ideas for extra income beyond farming.",
+
+    "kisantalk_title": "KisanTalk",
+    "kisantalk_desc": "Chat & share with fellow farmers grow together."
+    },
+
+  "auth": {
+    "login_title": "Login to your account",
+    "signup_title": "Create a new account",
+    "username": "Username",
+    "email": "Email",
+    "mobile": "Mobile Number",
+    "password": "Password",
+    "confirm_password": "Confirm Password",
+    "city": "City",
+    "role": "Select Role",
+    "farmer": "Farmer",
+    "customer": "Customer",
+    "agree_terms": "I agree to the terms & conditions",
+    "login_btn": "Login",
+    "signup_btn": "Signup",
+    "no_account": "Don’t have an account?",
+    "have_account": "Already have an account?",
+    "forgot_password": "Forgot Password?"
+
+  },
+
+  "marketplace": {
+    "title": "Marketplace",
+    "all_products": "All Products",
+    "add_product": "Add Product",
+    "product_name": "Product Name",
+    "description": "Description",
+    "quantity": "Quantity",
+    "price": "Price",
+    "unit": "Unit",
+    "category": "Category",
+    "upload_image": "Upload Image",
+    "submit": "Submit",
+    "no_products": "No products available right now.",
+    "added_by": "Added by",
+    "farmer_city": "Farmer City",
+    "view_details": "View Details",
+    "cat_vegetables": "Vegetables",
+    "cat_fruits": "Fruits",
+    "cat_grains": "Grains",
+    "cat_dairy": "Dairy",
+    "cat_other": "Other",
+    "unknown_farmer": "Unknown Farmer",
+    "available": "available"
+
+  },
+
+  "product_details": {
+    "title": "Product Details",
+    "price": "Price",
+    "quantity": "Quantity",
+    "description": "Description",
+    "farmer": "Farmer",
+    "city": "City",
+    "add_to_cart": "Add to Cart",
+    "back": "Back to Marketplace",
+    "category": "Category",
+    "login_to_add": "Login to Add to Cart",
+    "farmer_no_cart": "Farmers cannot add items to cart."
+
+  },
+
+  "cart": {
+    "title": "Your Cart",
+    "product": "Product",
+    "price": "Price",
+    "quantity": "Quantity",
+    "remove": "Remove",
+    "total": "Total Amount",
+    "checkout": "Proceed to Checkout",
+    "empty": "Your cart is empty!"
+  },
+
+  "schemes": {
+    "title": "Government Schemes",
+    "read_more": "Read More",
+    "no_schemes": "No schemes available right now."
+  },
+
+  "news": {
+    "title": "Agriculture News",
+    "no_news": "No news available."
+  },
+
+  "chat": {
+    "title": "KrushiSetu Chat",
+    "ask_here": "Ask your question here...",
+    "send": "Send"
+  }
 }

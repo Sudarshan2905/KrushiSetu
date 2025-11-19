@@ -16,4 +16,17 @@ router.get('/', ensureAuthenticated, blockCustomerHome, (req, res) => {
   });
 });
 
+// Change Language
+router.get('/lang/:lng', (req, res) => {
+    const lang = req.params.lng;
+
+    // Save selected language in session
+    req.session.language = lang;
+
+    // Redirect back to same page
+    const backURL = req.header('Referer') || '/';
+    res.redirect(backURL);
+});
+
+
 module.exports = router;

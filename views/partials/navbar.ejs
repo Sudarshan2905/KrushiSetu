@@ -2,40 +2,71 @@
 
 <nav class="navbar navbar-expand-lg main-navbar shadow-sm sticky-top">
   <div class="container-fluid">
+
     <!-- Brand -->
-    <a class="navbar-brand" href="/"><img src="https://res.cloudinary.com/dxgr1kxw7/image/upload/v1759924527/logo_main_new_m2ofzt.png" alt="#" class="navbar-logo"> KrushiSetu</a>
+    <a class="navbar-brand" href="/">
+      <img src="https://res.cloudinary.com/dxgr1kxw7/image/upload/v1759924527/logo_main_new_m2ofzt.png" 
+           alt="logo" 
+           class="navbar-logo">
+      KrushiSetu
+    </a>
 
     <!-- Mobile Menu Button -->
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- Nav Links -->
+    <!-- Navbar Items -->
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto align-items-center">
-        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
-        <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+
+        
 
         <% if (user) { %>
-          <!-- Greeting + Logout -->
-          
+
           <li class="nav-item">
-            <a class="nav-link btn btn-outline-danger" href="/logout">Logout</a>
+            <a class="nav-link" href="/"><%= __('navbar.home') %></a>
           </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/about"><%= __('navbar.about') %></a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/contact"><%= __('navbar.contact') %></a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link btn btn-outline-danger" href="/logout"><%= __('navbar.logout') %></a>
+          </li>
+
         <% } else { %>
-          <!-- Login / Signup -->
+
           <li class="nav-item">
-            <a class="nav-link btn btn-outline-success" href="/login">Login</a>
+            <a class="nav-link btn btn-outline-success" href="/login"><%= __('navbar.login') %></a>
           </li>
+
           <li class="nav-item">
-            <a class="nav-link btn btn-outline-primary" href="/signup">Signup</a>
+            <a class="nav-link btn btn-outline-primary" href="/signup"><%= __('navbar.signup') %></a>
           </li>
+
         <% } %>
+
       </ul>
 
-      <!-- Language Switch -->
-      <div class="language-switch ms-3">🌐 EN | HI | MR</div>
+    <!-- 🌐 Language Selector -->
+<div class="lang-wrapper-animated ms-3">
+  <select 
+    class="lang-select-animated"
+    onchange="window.location.href='/lang/' + this.value"
+  >
+    <option value="en" <%= currentLang==='en' ? 'selected' : '' %>>English</option>
+    <option value="mr" <%= currentLang==='mr' ? 'selected' : '' %>>मराठी</option>
+    <option value="hi" <%= currentLang==='hi' ? 'selected' : '' %>>हिंदी</option>
+  </select>
+</div>
+
+
     </div>
   </div>
 </nav>

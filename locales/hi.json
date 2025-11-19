@@ -1,1 +1,137 @@
-{}
+{
+"navbar": {
+  "home": "होम",
+  "about": "हमारे बारे में",
+  "contact": "संपर्क",
+  "marketplace": "मार्केटप्लेस",
+  "schemes": "सरकारी योजनाएँ",
+  "news": "समाचार",
+  "chat": "चैट",
+  "login": "लॉगिन",
+  "signup": "साइनअप",
+  "logout": "लॉगआउट",
+  "welcome_user": "स्वागत है"
+},
+
+  "footer": {
+  "about_text": "किसानों को तकनीक से सशक्त बनाना। मार्केटप्लेस, मार्गदर्शन, चैट सेवाएँ और भी बहुत कुछ।",
+  "connect_with_us": "हमसे जुड़ें",
+  "rights": "सर्वाधिकार सुरक्षित",
+  "developed_by": "कृषि सेतु टीम द्वारा विकसित"
+  
+  },
+
+  "home": {
+  "greeting": "नमस्ते",
+  
+  "marketplace_title": "मार्केटप्लेस",
+  "marketplace_desc": "ताज़ा कृषि उत्पाद सीधे खरीदें और बेचें।",
+
+  "news_title": "समाचार",
+  "news_desc": "नवीनतम कृषि अपडेट और सलाह।",
+
+  "schemes_title": "सरकारी योजनाएँ",
+  "schemes_desc": "सरकारी सहायता और सब्सिडी खोजें।",
+
+  "krushimitra_title": "कृषिमित्र",
+  "krushimitra_desc": "फसल सलाह और त्वरित खेती सहायता के लिए आपका AI साथी।",
+
+  "sidebusiness_title": "साइड बिज़नेस",
+  "sidebusiness_desc": "खेती के अलावा अतिरिक्त आय के लिए आइडियाज़।",
+
+  "kisantalk_title": "किसानटॉक",
+  "kisantalk_desc": "अन्य किसानों के साथ चैट और अनुभव साझा करें।"
+},
+
+  "auth": {
+    "login_title": "अपने खाते में लॉगिन करें",
+    "signup_title": "नया खाता बनाएँ",
+    "username": "यूज़रनेम",
+    "email": "ईमेल",
+    "mobile": "मोबाइल नंबर",
+    "password": "पासवर्ड",
+    "confirm_password": "पासवर्ड पुनः दर्ज करें",
+    "city": "शहर",
+    "role": "भूमिका चुनें",
+    "farmer": "किसान",
+    "customer": "ग्राहक",
+    "agree_terms": "मैं नियम और शर्तों से सहमत हूँ",
+    "login_btn": "लॉगिन",
+    "signup_btn": "साइनअप",
+    "no_account": "खाता नहीं है?",
+    "have_account": "पहले से खाता है?",
+    "forgot_password": "पासवर्ड भूल गए?"
+
+  },
+
+  "marketplace": {
+    "title": "मार्केटप्लेस",
+    "all_products": "सभी उत्पाद",
+    "add_product": "उत्पाद जोड़ें",
+    "product_name": "उत्पाद का नाम",
+    "description": "विवरण",
+    "quantity": "मात्रा",
+    "price": "कीमत",
+    "unit": "इकाई",
+    "category": "श्रेणी",
+    "upload_image": "चित्र अपलोड करें",
+    "submit": "जमा करें",
+    "no_products": "अभी कोई उत्पाद उपलब्ध नहीं हैं।",
+    "added_by": "द्वारा जोड़ा गया",
+    "farmer_city": "किसान का शहर",
+    "view_details": "विस्तार से देखें",
+    "cat_vegetables": "सब्जियाँ",
+    "cat_fruits": "फल",
+    "cat_grains": "अनाज",
+    "cat_dairy": "दुग्ध उत्पाद",
+    "cat_other": "अन्य",
+    "unknown_farmer": "अज्ञात किसान",
+    "available": "उपलब्ध"
+
+  },
+
+  "product_details": {
+    "title": "उत्पाद विवरण",
+    "price": "कीमत",
+    "quantity": "मात्रा",
+    "description": "विवरण",
+    "farmer": "किसान",
+    "city": "शहर",
+    "add_to_cart": "कार्ट में जोड़ें",
+    "back": "मार्केटप्लेस पर लौटें",
+    "category": "श्रेणी",
+    "login_to_add": "कार्ट में जोड़ने के लिए लॉगिन करें",
+    "farmer_no_cart": "किसान कार्ट में सामान नहीं जोड़ सकते।"
+
+  },
+
+  "cart": {
+    "title": "आपकी कार्ट",
+    "product": "उत्पाद",
+    "price": "कीमत",
+    "quantity": "मात्रा",
+    "remove": "हटाएँ",
+    "total": "कुल राशि",
+    "checkout": "चेकआउट करें",
+    "empty": "आपकी कार्ट खाली है!"
+  },
+
+  "schemes": {
+    "title": "सरकारी योजनाएँ",
+    "read_more": "अधिक पढ़ें",
+    "no_schemes": "अभी कोई योजनाएँ उपलब्ध नहीं हैं।"
+  },
+
+  "news": {
+    "title": "कृषि समाचार",
+    "no_news": "कोई समाचार उपलब्ध नहीं।"
+  },
+
+  "chat": {
+    "title": "कृषि सेतु चैट",
+    "ask_here": "अपना प्रश्न यहाँ पूछें...",
+    "send": "भेजें"
+  }
+
+ 
+}

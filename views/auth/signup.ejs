@@ -1,23 +1,26 @@
-  <!-- <link rel="stylesheet" href="/css/auth.css"> -->
+<!-- <link rel="stylesheet" href="/css/auth.css"> -->
 
 <div class="auth-container signup">
-  <h2>🌾 Join the KrushiSetu Family</h2>
+
+  <!-- Title -->
+  <h2>🌾 <%= __('auth.signup_title') %></h2>
 
   <form action="/signup" method="POST">
+
     <!-- Username -->
-    <input type="text" 
+    <input 
+      type="text" 
       name="username"  
-      placeholder="👤 Full Name || Username" 
-      value="<%= old.username || '' %>" 
+      placeholder="👤 <%= __('auth.username') %>" 
+      value="<%= old?.username || '' %>" 
       required
     >
-
 
     <!-- Mobile -->
     <input 
       type="text" 
       name="mobile" 
-      placeholder="📱 Mobile Number" 
+      placeholder="📱 <%= __('auth.mobile') %>" 
       value="<%= old?.mobile || '' %>" 
       required
     >
@@ -26,7 +29,7 @@
     <input 
       type="email" 
       name="email" 
-      placeholder="✉️ Email (optional)" 
+      placeholder="✉️ <%= __('auth.email') %> (optional)" 
       value="<%= old?.email || '' %>"
     >
 
@@ -34,7 +37,7 @@
     <input 
       type="text" 
       name="city" 
-      placeholder="🏡 Village / City" 
+      placeholder="🏡 <%= __('auth.city') %>" 
       value="<%= old?.city || '' %>" 
       required
     >
@@ -43,7 +46,7 @@
     <input 
       type="password" 
       name="password" 
-      placeholder="🔒 Password" 
+      placeholder="🔒 <%= __('auth.password') %>" 
       required
     >
 
@@ -51,16 +54,21 @@
     <input 
       type="password" 
       name="confirm_password" 
-      placeholder="🔒 Confirm Password" 
+      placeholder="🔒 <%= __('auth.confirm_password') %>" 
       required
     >
 
     <!-- Role -->
     <div class="mb-3">
-      <label for="role" class="form-label">Select Role</label>
+      <label for="role" class="form-label"><%= __('auth.role') %></label>
       <select class="form-select" name="role" required>
-        <option value="farmer" <%= old?.role === 'farmer' ? 'selected' : '' %>>👨‍🌾 Farmer</option>
-        <option value="customer" <%= old?.role === 'customer' ? 'selected' : '' %>>🛒 Customer</option>
+        <option value="farmer" <%= old?.role === 'farmer' ? 'selected' : '' %>>
+          👨‍🌾 <%= __('auth.farmer') %>
+        </option>
+
+        <option value="customer" <%= old?.role === 'customer' ? 'selected' : '' %>>
+          🛒 <%= __('auth.customer') %>
+        </option>
       </select>
     </div>
 
@@ -72,11 +80,15 @@
         <%= old?.terms ? 'checked' : '' %> 
         required
       >
-      <label>I agree to the Terms & Conditions</label>
+      <label><%= __('auth.agree_terms') %></label>
     </div>
 
-    <button type="submit">Create Account</button>
+    <button type="submit"><%= __('auth.signup_btn') %></button>
   </form>
 
-  <p>Already have an account? <a href="/login">Login</a></p>
+  <p>
+    <%= __('auth.have_account') %> 
+    <a href="/login"><%= __('navbar.login') %></a>
+  </p>
+
 </div>

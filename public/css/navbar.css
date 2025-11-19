@@ -92,6 +92,85 @@
   font-size: 0.95rem;
 }
 
+.active-lang {
+    font-weight: bold;
+    color: #4CAF50;
+}
+
+
+/* Language Selector Wrapper */
+.lang-wrapper {
+  position: relative;
+}
+
+/* Custom Select */
+.lang-select {
+  padding: 6px 30px 6px 12px;
+  border-radius: 10px;
+  background: white;
+  border: 2px solid #4CAF50;
+  font-weight: 600;
+  color: #2e2e2e;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  transition: 0.2s ease;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover Effect */
+.lang-select:hover {
+  border-color: #43a047;
+  box-shadow: 0px 3px 10px rgba(76, 175, 80, 0.3);
+}
+
+/* Modern Arrow */
+.lang-wrapper::after {
+  content: "▼";
+  font-size: 12px;
+  color: #4CAF50;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.lang-select-animated {
+  padding: 6px 30px 6px 12px;
+  border-radius: 12px;
+  background: #fff;
+  border: 2px solid #4CAF50;
+  font-weight: 600;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  box-shadow: 0px 2px 6px rgba(76, 175, 80, 0.2);
+  appearance: none;
+}
+
+/* Smooth scale animation */
+.lang-select-animated:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.35);
+}
+
+/* Arrow styling */
+.lang-wrapper-animated {
+  position: relative;
+}
+
+.lang-wrapper-animated::after {
+  content: "▼";
+  font-size: 12px;
+  color: #4CAF50;
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+
 /* Responsive tweaks */
 @media (max-width: 992px) {
   .navbar-nav {

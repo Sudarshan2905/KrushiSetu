@@ -1,42 +1,53 @@
-<div class="greeting">👋 Namaste, <%= username %>!</div>
+<div class="greeting">
+  👋 <%= __('home.greeting') %>, <%= username %>.!
+</div>
 
 <div class="modules-grid">
+
+  <!-- Marketplace -->
   <div class="module-card" onclick="window.location.href='/marketplace'" style="cursor:pointer;">
     <div class="icon">🛒</div>
-    <h5>Marketplace</h5>
-    <p>Sell & buy fresh farm produce directly.</p>
+    <h5><%= __('home.marketplace_title') %></h5>
+    <p><%= __('home.marketplace_desc') %></p>
   </div>
 
   <% if (role === 'farmer') { %>
+
+    <!-- News -->
     <div class="module-card" onclick="window.location.href='/news'" style="cursor:pointer;">
       <div class="icon">📰</div>
-      <h5>News</h5>
-      <p>Latest agriculture updates & advisories.</p>
+      <h5><%= __('home.news_title') %></h5>
+      <p><%= __('home.news_desc') %></p>
     </div>
 
+    <!-- Government Schemes -->
     <div class="module-card" onclick="window.location.href='/schemes'" style="cursor:pointer;">
       <div class="icon">📜</div>
-      <h5>Govt Schemes</h5>
-      <p>Find government support & subsidies.</p>
+      <h5><%= __('home.schemes_title') %></h5>
+      <p><%= __('home.schemes_desc') %></p>
     </div>
 
+    <!-- KrushiMitra -->
     <div class="module-card" onclick="window.location.href='/krushimitra'" style="cursor:pointer;">
       <div class="icon">🤖</div>
-      <h5>KrushiMitra</h5>
-      <p>Your AI buddy for crop advice & quick farming help.</p>
+      <h5><%= __('home.krushimitra_title') %></h5>
+      <p><%= __('home.krushimitra_desc') %></p>
     </div>
 
+    <!-- Side Business Ideas -->
     <div class="module-card" onclick="window.location.href='/sidebusiness'" style="cursor:pointer;">
       <div class="icon">💡</div>
-      <h5>Side Business</h5>
-      <p>Ideas for extra income beyond farming.</p>
+      <h5><%= __('home.sidebusiness_title') %></h5>
+      <p><%= __('home.sidebusiness_desc') %></p>
     </div>
 
+    <!-- KisanTalk -->
     <div class="module-card" onclick="window.location.href='/kisantalk'" style="cursor:pointer;">
       <div class="icon">🤝💬</div>
-      <h5>KisanTalk</h5>
-      <p>Chat & share with fellow farmers grow together.</p>
+      <h5><%= __('home.kisantalk_title') %></h5>
+      <p><%= __('home.kisantalk_desc') %></p>
     </div>
-  <% } %>
-</div>
 
+  <% } %>
+
+</div>

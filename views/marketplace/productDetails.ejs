@@ -1,32 +1,62 @@
-
-
 <div class="product-details">
+
+  <!-- Product Image -->
   <img src="<%= product.image %>" alt="<%= product.productName %>">
 
   <div class="details">
-    <h2><%= product.productName %></h2> 
-        <% if (product.description) { %>
-            <strong><%= product.description %></strong>
-        <% } %>
-    <p><strong> Farmer : </strong> <%= product.farmer.username %> </p>
-    <p><strong> City : </strong> <%= product.farmer.city %>
-    <p><strong> Category : </strong> <%= product.category %></p>
-    <p><strong> Quantity : </strong> <%= product.quantity %> <%= product.unit %></p>
-    <p><strong> Price : </strong> ₹<%= product.price %> / <%= product.unit %></p>
 
-    
-    
+    <!-- Product Name -->
+    <h2><%= product.productName %></h2>
 
+    <!-- Description -->
+    <% if (product.description) { %>
+      <strong><%= product.description %></strong>
+    <% } %>
+
+    <!-- Farmer -->
+    <p>
+      <strong><%= __('product_details.farmer') %> :</strong>
+      <%= product.farmer.username %>
+    </p>
+
+    <!-- City -->
+    <p>
+      <strong><%= __('product_details.city') %> :</strong>
+      <%= product.farmer.city %>
+    </p>
+
+    <!-- Category -->
+    <p>
+      <strong><%= __('product_details.category') || __('marketplace.category') %> :</strong>
+      <%= product.category %>
+    </p>
+
+    <!-- Quantity -->
+    <p>
+      <strong><%= __('product_details.quantity') %> :</strong>
+      <%= product.quantity %> <%= product.unit %>
+    </p>
+
+    <!-- Price -->
+    <p>
+      <strong><%= __('product_details.price') %> :</strong>
+      ₹<%= product.price %> / <%= product.unit %>
+    </p>
+
+    <!-- Add to Cart Button -->
     <% if (user && user.role === 'customer') { %>
       <form action="/marketplace/add-to-cart/<%= product._id %>" method="POST">
-        <button type="submit" class="btn btn-success">🛒 Add to Cart</button>
+        <button type="submit" class="btn btn-success">🛒 <%= __('product_details.add_to_cart') %></button>
       </form>
+
     <% } else if (!user) { %>
-      <a href="/login" class="btn btn-primary">Login to Add to Cart</a>
+      <a href="/login" class="btn btn-primary">
+        <%= __('product_details.login_to_add') %>
+      </a>
+
     <% } else { %>
-      <p class="text-muted">Farmers cannot add to cart.</p>
+      <p class="text-muted"><%= __('product_details.farmer_no_cart') %></p>
     <% } %>
+
   </div>
 </div>
-
-

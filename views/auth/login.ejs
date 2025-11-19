@@ -1,14 +1,39 @@
-  <!-- <link rel="stylesheet" href="/css/auth.css"> -->
+<!-- <link rel="stylesheet" href="/css/auth.css"> -->
 
 <div class="auth-container">
-  <h2>🌾 Welcome Back! 👋</h2>
+  
+  <!-- Title -->
+  <h2>🌾 <%= __('auth.login_title') %> 👋</h2>
+
   <form action="/login" method="POST">
-    <input type="text" name="email" placeholder="📱 Email or Username" required>
-    <input type="password" name="password" placeholder="🔒 Password" required>
-    
-    <button type="submit">Login</button>
+
+    <!-- Username / Email -->
+    <input 
+      type="text" 
+      name="email" 
+      placeholder="📱 <%= __('auth.username') %> / <%= __('auth.email') %>" 
+      required
+    >
+
+    <!-- Password -->
+    <input 
+      type="password" 
+      name="password" 
+      placeholder="🔒 <%= __('auth.password') %>" 
+      required
+    >
+
+    <!-- Button -->
+    <button type="submit"><%= __('auth.login_btn') %></button>
   </form>
 
-  <p><a href="/forgot">Forgot Password?</a></p>
-  <p>Don’t have an account? <a href="/signup">Create Account</a></p>
+  <!-- Forgot Password -->
+  <p><a href="/forgot"><%= __('auth.forgot_password') %></a></p>
+
+  <!-- Signup Link -->
+  <p>
+    <%= __('auth.no_account') %> 
+    <a href="/signup"><%= __('auth.signup_btn') %></a>
+  </p>
+
 </div>

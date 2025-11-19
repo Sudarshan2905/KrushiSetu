@@ -1,25 +1,46 @@
-
-
 <div class="auth-container">
-  <h2>🌾➕ Add New Product</h2> <!-- New emoji 🌾➕ for farmer theme -->
+
+  <!-- Title -->
+  <h2>🌾➕ <%= __('marketplace.add_product') %></h2>
 
   <form action="/marketplace/add" method="POST" enctype="multipart/form-data">
 
-    <input type="text" name="productName" placeholder="Product Name" required>
+    <!-- Product Name -->
+    <input 
+      type="text" 
+      name="productName" 
+      placeholder="📦 <%= __('marketplace.product_name') %>" 
+      required
+    >
 
-    <textarea name="description" placeholder="Enter Description" required></textarea>
+    <!-- Description -->
+    <textarea 
+      name="description" 
+      placeholder="📝 <%= __('marketplace.description') %>" 
+      required
+    ></textarea>
 
+    <!-- Category -->
     <select name="category" required>
-      <option value="" disabled selected>Select Category</option>
-      <option value="Vegetables">Vegetables</option>
-      <option value="Fruits">Fruits</option>
-      <option value="Grains">Grains</option>
-      <option value="Dairy">Dairy</option>
-      <option value="Other">Other</option>
+      <option value="" disabled selected><%= __('marketplace.category') %></option>
+
+      <option value="Vegetables"><%= __('marketplace.cat_vegetables') %></option>
+      <option value="Fruits"><%= __('marketplace.cat_fruits') %></option>
+      <option value="Grains"><%= __('marketplace.cat_grains') %></option>
+      <option value="Dairy"><%= __('marketplace.cat_dairy') %></option>
+      <option value="Other"><%= __('marketplace.cat_other') %></option>
     </select>
 
-    <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+    <!-- Quantity -->
+    <input 
+      type="number" 
+      name="quantity" 
+      placeholder="📏 <%= __('marketplace.quantity') %>" 
+      min="1" 
+      required
+    >
 
+    <!-- Unit -->
     <select name="unit">
       <option value="kg">kg</option>
       <option value="litre">litre</option>
@@ -28,12 +49,25 @@
       <option value="quintal">quintal</option>
     </select>
 
-    <input type="number" name="price" placeholder="Price (₹)" min="1" required>
+    <!-- Price -->
+    <input 
+      type="number" 
+      name="price" 
+      placeholder="💰 <%= __('marketplace.price') %> (₹)" 
+      min="1" 
+      required
+    >
 
-    <input type="file" name="image" accept="image/*" required>
+    <!-- Image -->
+    <input 
+      type="file" 
+      name="image" 
+      accept="image/*" 
+      required
+    >
 
-    <button type="submit" class="btn-add">Add Product</button>
+    <!-- Submit Button -->
+    <button type="submit" class="btn-add"><%= __('marketplace.add_product') %></button>
+
   </form>
 </div>
-
-

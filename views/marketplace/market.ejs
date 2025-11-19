@@ -1,33 +1,53 @@
-
 <div class="container mt-4 mb-5">
 
   <div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="fw-bold text-success">🛒 Marketplace</h2>
+    <h2 class="fw-bold text-success">🛒 <%= __('marketplace.title') %></h2>
 
     <% if (user && user.role === 'farmer') { %>
-      <a href="/marketplace/add" class="btn-add">➕ Add Product</a>
+      <a href="/marketplace/add" class="btn-add">➕ <%= __('marketplace.add_product') %></a>
     <% } %>
   </div>
 
   <% if (products && products.length > 0) { %>
     <div class="product-grid">
+
       <% products.forEach(product => { %>
         <div class="product-card">
+
           <img src="<%= product.image %>" alt="<%= product.productName %>">
+
           <h3><%= product.productName %></h3>
-          <p>👨‍🌾 <%= product.farmer ? product.farmer.username : 'Unknown Farmer' %> — <%= product.farmer ? product.farmer.city : '-' %></p>
+
+          <p>
+            👨‍🌾 
+            <%= product.farmer ? product.farmer.username : __('marketplace.unknown_farmer') %>
+            — 
+            <%= product.farmer ? product.farmer.city : '-' %>
+          </p>
+
           <p class="price">₹<%= product.price %> / <%= product.unit %></p>
-          <p><%= product.quantity %> <%= product.unit %> available</p>
-          <a href="/marketplace/<%= product._id %>" class="btn-view">View Details</a>
+
+          <p>
+            <%= product.quantity %> 
+            <%= product.unit %> 
+            <%= __('marketplace.available') %>
+          </p>
+
+          <a href="/marketplace/<%= product._id %>" class="btn-view">
+            <%= __('marketplace.view_details') %>
+          </a>
+
         </div>
       <% }) %>
+
     </div>
+
   <% } else { %>
+
     <div class="no-products">
-      <p>No products available yet 🌾</p>
+      <p>🌾 <%= __('marketplace.no_products') %></p>
     </div>
+
   <% } %>
 
 </div>
-
-

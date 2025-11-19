@@ -4,13 +4,19 @@
 
       <!-- Company Info -->
       <div class="col-md-6 mb-3">
-        <h5 class="footer-title">KrushiSetu Pvt. Ltd.</h5>
-        <p>Empowering farmers with technology. Marketplace, guidance, and chat services & Many more.</p>
+        <h5 class="footer-title">
+          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
+          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; 
+          KrushiSetu Pvt. Ltd.
+        </h5>
+        <p><%= __('footer.about_text') %></p>
       </div>
 
       <!-- Social Links -->
       <div class="col-md-6 mb-3 text-md-end">
-        <h5 class="footer-title">Connect with us</h5>
+        <h5 class="footer-title"><%= __('footer.connect_with_us') %></h5>
+
         <a href="https://www.facebook.com" target="_blank" class="social-link">Facebook</a> |
         <a href="https://www.linkedin.com" target="_blank" class="social-link">LinkedIn</a> |
         <a href="https://www.instagram.com" target="_blank" class="social-link">Instagram</a>
@@ -21,7 +27,7 @@
     <hr style="border-color: rgba(33,33,33,0.2);" />
 
     <div class="text-center small">
-      &copy; <%= new Date().getFullYear() %> KrushiSetu Pvt. Ltd. All rights reserved.
+      &copy; <%= new Date().getFullYear() %> KrushiSetu Pvt. Ltd. — <%= __('footer.rights') %>.
     </div>
   </div>
 </footer>

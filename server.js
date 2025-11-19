@@ -7,7 +7,7 @@ const MongoStore = require('connect-mongo');
 const cookieParser = require('cookie-parser');
 const bodyParser = require('body-parser');
 const flash = require('connect-flash');
-const i18n = require('./config/i18nConfig');
+const langMiddleware = require('./middleware/i18n');
 const connectDB = require('./config/db');
 
 const app = express();
@@ -56,7 +56,7 @@ app.use(bodyParser.json());
 app.use(cookieParser());
 
 // 🟢 i18n (Multilanguage) + Static files + Layouts
-app.use(i18n.init);
+app.use(langMiddleware);
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(expressLayouts); // moved above routes ✅
 
