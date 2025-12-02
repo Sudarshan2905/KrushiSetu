@@ -1,62 +1,62 @@
-<div class="product-details">
+<div class="product-details container py-4">
+  <div class="row g-4">
 
-  <!-- Product Image -->
-  <img src="<%= product.image %>" alt="<%= product.productName %>">
+    <!-- Image Section -->
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <img src="<%= product.image %>" alt="<%= product.productName %>" 
+             class="card-img-top" 
+             style="object-fit:cover; height:420px; border-radius:10px;">
+      </div>
+    </div>
 
-  <div class="details">
+    <!-- Details Section -->
+    <div class="col-md-7">
+      <div class="card p-4 shadow-sm" style="background:#FFF8E6;">
 
-    <!-- Product Name -->
-    <h2><%= product.productName %></h2>
+        <h2 class="text-primary mb-3"><%= product.productName %></h2>
 
-    <!-- Description -->
-    <% if (product.description) { %>
-      <strong><%= product.description %></strong>
-    <% } %>
+        <% if (product.description) { %>
+          <p class="lead mb-3"><%= product.description %></p>
+        <% } %>
 
-    <!-- Farmer -->
-    <p>
-      <strong><%= __('product_details.farmer') %> :</strong>
-      <%= product.farmer.username %>
-    </p>
+        <p><strong><%= __('product_details.farmer') %>:</strong> <%= product.farmer?.username || '-' %></p>
+        <p><strong><%= __('product_details.city') %>:</strong> <%= product.farmer?.city || '-' %></p>
+        <p><strong><%= __('product_details.category') %>:</strong> <%= product.category %></p>
+        <p><strong><%= __('product_details.quantity') %>:</strong> <%= product.quantity %> <%= product.unit %></p>
+        <p><strong><%= __('product_details.price') %>:</strong> ₹<%= product.price %> / <%= product.unit %></p>
 
-    <!-- City -->
-    <p>
-      <strong><%= __('product_details.city') %> :</strong>
-      <%= product.farmer.city %>
-    </p>
+        <div class="d-flex align-items-center gap-2 mt-3">
 
-    <!-- Category -->
-    <p>
-      <strong><%= __('product_details.category') || __('marketplace.category') %> :</strong>
-      <%= product.category %>
-    </p>
+          <!-- Customer: Add to Cart -->
+          <% if (user && user.role === 'customer') { %>
+            <form action="/marketplace/add-to-cart/<%= product._id %>" method="POST">
+              <button class="btn btn-success">🛒 <%= __('product_details.add_to_cart') %></button>
+            </form>
 
-    <!-- Quantity -->
-    <p>
-      <strong><%= __('product_details.quantity') %> :</strong>
-      <%= product.quantity %> <%= product.unit %>
-    </p>
+          <% } else if (!user) { %>
+            <a href="/login" class="btn btn-outline-primary">
+              <%= __('product_details.login_to_add') %>
+            </a>
 
-    <!-- Price -->
-    <p>
-      <strong><%= __('product_details.price') %> :</strong>
-      ₹<%= product.price %> / <%= product.unit %>
-    </p>
+          <% } %>
 
-    <!-- Add to Cart Button -->
-    <% if (user && user.role === 'customer') { %>
-      <form action="/marketplace/add-to-cart/<%= product._id %>" method="POST">
-        <button type="submit" class="btn btn-success">🛒 <%= __('product_details.add_to_cart') %></button>
-      </form>
+          <!-- Owner Actions -->
+          <% if (owner) { %>
+            <a href="/marketplace/<%= product._id %>/edit" class="btn btn-outline-warning">
+              ✏️ <%= __('marketplace.edit_product_title') %>
+            </a>
 
-    <% } else if (!user) { %>
-      <a href="/login" class="btn btn-primary">
-        <%= __('product_details.login_to_add') %>
-      </a>
+            <form action="/marketplace/<%= product._id %>/delete" method="POST"
+                  onsubmit="return confirm('<%= __('marketplace.delete_confirm') %>');">
+              <button class="btn btn-danger">🗑️ <%= __('marketplace.delete_product_btn') %></button>
+            </form>
+          <% } %>
 
-    <% } else { %>
-      <p class="text-muted"><%= __('product_details.farmer_no_cart') %></p>
-    <% } %>
+        </div>
+
+      </div>
+    </div>
 
   </div>
 </div>

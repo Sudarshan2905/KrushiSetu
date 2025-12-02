@@ -1,156 +1,168 @@
 const bcrypt = require('bcryptjs');
 const User = require('../models/userModel');
-
 const signupSchema = require('../validation/signupValidation');
 
-// Show signup page
-// Show signup page
+// Utility: Safe wrapper for async functions
+const asyncHandler = require('../utils/asyncHandler');
+
+// ---------------------------------------------
+// SHOW SIGNUP PAGE
+// ---------------------------------------------
 exports.showSignup = (req, res) => {
-  res.render('auth/signup', { 
+  res.render('auth/signup', {
     title: 'Signup',
-    old: {} // <-- Add this so old is always defined
+    old: {},
+    error_msg: []
   });
 };
 
-
-// Show login page
+// ---------------------------------------------
+// SHOW LOGIN PAGE
+// ---------------------------------------------
 exports.showLogin = (req, res) => {
-  const msg = req.query.msg || null;
-  if (msg) req.flash('success_msg', msg);
+  const message = req.query.msg || null;
 
-  res.render('auth/login', { title: 'Login' });
+  if (message) req.flash('success_msg', message);
+
+  res.render('auth/login', {
+    title: 'Login',
+    error_msg: []
+  });
 };
 
-// Handle signup
-exports.signupUser = async (req, res) => {
-  req.body.terms = req.body.terms === 'on';
+// ---------------------------------------------
+// HANDLE SIGNUP
+// ---------------------------------------------
+exports.signupUser = asyncHandler(async (req, res) => {
+  req.body.terms = req.body.terms === 'on'; // checkbox handling
 
-  // Validate form
+  // Validate form data
   const { error } = signupSchema.validate(req.body, { abortEarly: false });
   if (error) {
     const messages = error.details.map(err => err.message);
     return res.render('auth/signup', {
       title: 'Signup',
       error_msg: messages,
-      old: req.body // keep previously entered data
+      old: req.body
     });
   }
 
   const { username, mobile, email, city, password, role } = req.body;
 
-  try {
-    // Check username first
-    let userByUsername = await User.findOne({ username });
-    if (userByUsername) {
-      return res.render('auth/signup', {
-        title: 'Signup',
-        error_msg: ['Username already exists, please choose another.'],
-        old: req.body
-      });
-    }
-
-    // Check email
-    if (email) {
-      let userByEmail = await User.findOne({ email });
-      if (userByEmail) {
-        return res.render('auth/signup', {
-          title: 'Signup',
-          error_msg: ['Email is already registered.'],
-          old: req.body
-        });
-      }
-    }
-
-    // 🔹 Hash password
-    const hashedPassword = await bcrypt.hash(password, 10);
-    const user = new User({ username, mobile, email, city, password: hashedPassword, role });
-    await user.save();
-
-    // 🔹 Save session
-    req.session.user = {
-      _id: user._id,
-      username: user.username,
-      email: user.email,
-      mobile: user.mobile,
-      city: user.city,
-      role: user.role
-    };
-
-    req.flash('success_msg', `Welcome, ${user.username}!`);
-    res.redirect('/');
-  } catch (err) {
-    console.error(err);
-    res.render('auth/signup', {
+  // Check if username already exists
+  const userByUsername = await User.findOne({ username });
+  if (userByUsername) {
+    return res.render('auth/signup', {
       title: 'Signup',
-      error_msg: ['Something went wrong. Try again.'],
+      error_msg: ['This username is already used. Please enter a new one.'],
       old: req.body
     });
   }
-};
 
+  // Check if email exists (if provided)
+  if (email) {
+    const userByEmail = await User.findOne({ email });
+    if (userByEmail) {
+      return res.render('auth/signup', {
+        title: 'Signup',
+        error_msg: ['Email is already registered.'],
+        old: req.body
+      });
+    }
+  }
 
+  // Hash password
+  const hashedPassword = await bcrypt.hash(password, 10);
 
-// Handle login (email OR username)
-exports.loginUser = async (req, res) => {
+  // Create new user
+  const newUser = new User({
+    username,
+    mobile,
+    email,
+    city,
+    password: hashedPassword,
+    role
+  });
+
+  await newUser.save();
+
+  // Save user in session
+  req.session.user = {
+    _id: newUser._id,
+    username: newUser.username,
+    email: newUser.email,
+    mobile: newUser.mobile,
+    city: newUser.city,
+    role: newUser.role
+  };
+
+  req.flash('success_msg', `Welcome, ${newUser.username}!`);
+  res.redirect('/');
+});
+
+// ---------------------------------------------
+// HANDLE LOGIN
+// ---------------------------------------------
+exports.loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
-  try {
-    const user = await User.findOne({
-      $or: [{ email }, { username: email }]
-    });
+  // Find user using email OR username
+  const user = await User.findOne({
+    $or: [{ email }, { username: email }]
+  });
 
-    if (!user) {
-      req.flash('error_msg', 'User not found! Please signup first.');
-      return res.redirect('/login');
-    }
-
-    const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) {
-      req.flash('error_msg', 'Incorrect password! Try again.');
-      return res.redirect('/login');
-    }
-
-    // Save session
-    req.session.user = {
-      _id: user._id,
-      username: user.username,
-      email: user.email,
-      mobile: user.mobile,
-      city: user.city,
-      role: user.role
-    };
-
-    // 🔹 Redirect based on role
-    if (user.role === 'customer') {
-      req.flash('success_msg', `Dear ${user.username}! Welcome to our Marketplace.`);
-      return res.redirect('/marketplace');
-    } else if (user.role === 'farmer') {
-      req.flash('success_msg', `Welcome back, ${user.username}!`);
-      return res.redirect('/'); // Home for farmers
-    } else {
-      // Optional: handle other roles
-      return res.redirect('/');
-    }
-
-  } catch (err) {
-    console.error(err);
-    req.flash('error_msg', 'Error logging in. Try again.');
-    res.redirect('/login');
+  if (!user) {
+    req.flash('error_msg', 'User not found! Please signup first.');
+    return res.redirect('/login');
   }
-};
 
-// Handle logout
+  // Compare password
+  const isMatch = await bcrypt.compare(password, user.password);
+  if (!isMatch) {
+    req.flash('error_msg', 'Incorrect password. Try again.');
+    return res.redirect('/login');
+  }
+
+  // Save logged-in user
+  req.session.user = {
+    _id: user._id,
+    username: user.username,
+    email: user.email,
+    mobile: user.mobile,
+    city: user.city,
+    role: user.role
+  };
+
+  // ROLE-based redirection
+  if (user.role === 'customer') {
+    req.flash('success_msg', `Dear ${user.username}, welcome to the Marketplace!`);
+    return res.redirect('/marketplace');
+  }
+
+  if (user.role === 'farmer') {
+    req.flash('success_msg', `Welcome back, ${user.username}!`);
+    return res.redirect('/');
+  }
+
+  // Fallback (if roles extended)
+  res.redirect('/');
+});
+
+// ---------------------------------------------
+// HANDLE LOGOUT
+// ---------------------------------------------
 exports.logoutUser = (req, res) => {
   if (!req.session.user) {
-    req.flash('warning_msg', 'You are already logged out!');
+    req.flash('warning_msg', 'You are already logged out.');
     return res.redirect('/login');
   }
 
   req.flash('success_msg', 'Logged out successfully!');
+
   req.session.destroy(err => {
     if (err) {
       console.error('Session destroy error:', err);
-      req.flash('error_msg', 'Error logging out. Try again.');
+      req.flash('error_msg', 'Something went wrong. Try again.');
       return res.redirect('/');
     }
     res.redirect('/login');

@@ -9,6 +9,11 @@ const bodyParser = require('body-parser');
 const flash = require('connect-flash');
 const langMiddleware = require('./middleware/i18n');
 const connectDB = require('./config/db');
+const methodOverride = require('method-override');
+
+
+
+
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -16,65 +21,118 @@ const PORT = process.env.PORT || 3000;
 // 🟢 Connect to MongoDB
 connectDB();
 
-// 🟢 EJS + Layout Setup
+// -----------------------------
+// EJS + Layout Setup
+// -----------------------------
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
-app.set('layout', 'layouts/boilerplate'); // default layout
+app.set('layout', 'layouts/boilerplate');
 
-// 🟢 Session + Flash Messages (stored in MongoDB)
+app.use(methodOverride('_method'));
+
+// -----------------------------
+// Static files
+// -----------------------------
+app.use(express.static(path.join(__dirname, 'public')));
+
+// -----------------------------
+// Parsers and cookies
+// -----------------------------
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
+app.use(cookieParser());
+
+// -----------------------------
+// Session (must come after cookieParser)
+// -----------------------------
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || 'krushi-secret-key', // secure this in .env
+    secret: process.env.SESSION_SECRET || 'krushi-secret-key',
     resave: false,
     saveUninitialized: false,
     store: MongoStore.create({
       mongoUrl: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/krushisetu',
-      ttl: 7 * 24 * 60 * 60 // session expiry = 7 days
+      ttl: 7 * 24 * 60 * 60 // 7 days
     }),
     cookie: {
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      maxAge: 7 * 24 * 60 * 60 * 1000,
       httpOnly: true,
       secure: false // change to true when using HTTPS
     }
   })
 );
 
+// -----------------------------
+// Flash messages
+// -----------------------------
 app.use(flash());
 
-// 🟢 Middleware to make flash + user data available in all EJS views
+// -----------------------------
+// i18n middleware (depends on session)
+// -----------------------------
+app.use(langMiddleware);
+
+// -----------------------------
+// Make flash + user data available in all EJS views
+// (safe defaults so templates don't crash)
+// -----------------------------
 app.use((req, res, next) => {
   res.locals.success_msg = req.flash('success_msg') || [];
   res.locals.error_msg = req.flash('error_msg') || [];
   res.locals.warning_msg = req.flash('warning_msg') || [];
+
+  // Provide safe defaults for templates
   res.locals.user = req.session.user || null;
+  res.locals.username = req.session.user ? req.session.user.username : null;
+  res.locals.role = req.session.user ? req.session.user.role : null;
+
+  // currentLang (set by i18n middleware)
+  // res.locals.currentLang should already be set by langMiddleware
+
   next();
 });
 
-// 🟢 Parsers and Cookie setup
-app.use(bodyParser.urlencoded({ extended: false }));
-app.use(bodyParser.json());
-app.use(cookieParser());
+// -----------------------------
+// Layouts (express-ejs-layouts) - before routes
+// -----------------------------
+app.use(expressLayouts);
 
-// 🟢 i18n (Multilanguage) + Static files + Layouts
-app.use(langMiddleware);
-app.use(express.static(path.join(__dirname, 'public')));
-app.use(expressLayouts); // moved above routes ✅
-
-// 🟢 Routes
+// -----------------------------
+// Routes
+// -----------------------------
 app.use('/', require('./routes/index'));
 app.use('/marketplace', require('./routes/marketRoutes'));
 app.use('/news', require('./routes/news'));
 app.use('/schemes', require('./routes/schemes'));
 app.use('/chat', require('./routes/chat'));
-app.use('/', require('./routes/auth')); // login/signup/logout routes
+app.use('/', require('./routes/auth')); // auth routes (login/signup/logout)
 
-// 🟢 404 (Not Found)
+// -----------------------------
+// 404 (Not Found)
+// -----------------------------
 app.use((req, res) => {
-  res.status(404).render('error', { title: 'Page Not Found - KrushiSetu' });
+  res.status(404).render('error', { title: 'Page Not Found - KrushiSetu', message: 'Page not found' });
 });
 
-// 🟢 Start Server
+// -----------------------------
+// Global error handler (prevents server crash on runtime errors)
+// -----------------------------
+app.use((err, req, res, next) => {
+  console.error('Unhandled error:', err && (err.stack || err));
+
+  // If headers already sent, delegate to default handler
+  if (res.headersSent) return next(err);
+
+  // Render error page (create views/error.ejs if not present)
+  res.status(500).render('error', {
+    title: 'Server Error - KrushiSetu',
+    message: process.env.NODE_ENV === 'production' ? 'Something went wrong. Please try again later.' : (err.message || 'Server Error')
+  });
+});
+
+// -----------------------------
+// Start Server
+// -----------------------------
 app.listen(PORT, () => {
   console.log(`🚜 KrushiSetu running at http://localhost:${PORT}`);
-  console.log('🌱 MongoDB + Session store active and healthy');
 });

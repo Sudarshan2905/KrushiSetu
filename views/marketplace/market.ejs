@@ -9,35 +9,44 @@
   </div>
 
   <% if (products && products.length > 0) { %>
-    <div class="product-grid">
+    <div class="product-grid" role="list">
 
-      <% products.forEach(product => { %>
-        <div class="product-card">
+      <% products.forEach(product => { 
+           const farmerId = product.farmer && (product.farmer._id ? product.farmer._id : product.farmer);
+           const isOwner = user && farmerId && String(user._id) === String(farmerId);
+      %>
 
-          <img src="<%= product.image %>" alt="<%= product.productName %>">
+        <article class="product-card" role="listitem" aria-labelledby="p-<%= product._id %>-title">
 
-          <h3><%= product.productName %></h3>
+          <% if (isOwner) { %>
+            <span class="badge-owner"><%= __('marketplace.your_product') || 'Your Product' %></span>
+          <% } %>
 
-          <p>
+          <img src="<%= product.image %>" alt="<%= product.productName %>" loading="lazy">
+
+          <h3 id="p-<%= product._id %>-title"><%= product.productName %></h3>
+
+          <p class="muted small">
             👨‍🌾 
-            <%= product.farmer ? product.farmer.username : __('marketplace.unknown_farmer') %>
-            — 
-            <%= product.farmer ? product.farmer.city : '-' %>
+            <%= product.farmer?.username || __('marketplace.unknown_farmer') %>
+            —
+            <%= product.farmer?.city || '-' %>
           </p>
 
           <p class="price">₹<%= product.price %> / <%= product.unit %></p>
 
-          <p>
-            <%= product.quantity %> 
-            <%= product.unit %> 
-            <%= __('marketplace.available') %>
+          <p class="small">
+            <%= product.quantity %> <%= product.unit %> · <%= __('marketplace.available') %>
           </p>
 
-          <a href="/marketplace/<%= product._id %>" class="btn-view">
-            <%= __('marketplace.view_details') %>
-          </a>
+          <div class="card-actions">
+            <a href="/marketplace/<%= product._id %>" class="btn-view">
+              <%= __('marketplace.view_details') %>
+            </a>
+          </div>
 
-        </div>
+        </article>
+
       <% }) %>
 
     </div>

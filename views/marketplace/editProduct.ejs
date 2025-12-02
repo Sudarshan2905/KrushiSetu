@@ -1,0 +1,89 @@
+<div class="auth-container">
+  <h2>🌾✏️ <%= __('marketplace.edit_product_title') %></h2>
+
+  <form action="/marketplace/<%= product._id %>/edit?_method=PUT" method="POST" enctype="multipart/form-data">
+
+
+    <!-- Product Name -->
+    <input 
+      type="text" 
+      name="productName" 
+      placeholder="<%= __('marketplace.product_name') %>" 
+      value="<%= product.productName %>" 
+      required
+    >
+
+    <!-- Description -->
+    <textarea 
+      name="description" class="form-control textarea"
+      placeholder="<%= __('marketplace.description') %>" 
+      required
+    ><%= product.description %></textarea>
+
+    <!-- Category -->
+    <select name="category" required>
+      <option value="" disabled>Select Category</option>
+      <option value="Vegetables" <%= product.category === 'Vegetables' ? 'selected' : '' %>>Vegetables</option>
+      <option value="Fruits" <%= product.category === 'Fruits' ? 'selected' : '' %>>Fruits</option>
+      <option value="Grains" <%= product.category === 'Grains' ? 'selected' : '' %>>Grains</option>
+      <option value="Dairy" <%= product.category === 'Dairy' ? 'selected' : '' %>>Dairy</option>
+      <option value="Other" <%= product.category === 'Other' ? 'selected' : '' %>>Other</option>
+    </select>
+
+    <!-- Quantity -->
+    <input 
+      type="number" 
+      name="quantity" 
+      placeholder="<%= __('marketplace.quantity') %>" 
+      value="<%= product.quantity %>" 
+      min="1" 
+      required
+    >
+
+    <!-- Unit -->
+    <select name="unit">
+      <option value="kg" <%= product.unit === 'kg' ? 'selected' : '' %>>kg</option>
+      <option value="litre" <%= product.unit === 'litre' ? 'selected' : '' %>>litre</option>
+      <option value="dozen" <%= product.unit === 'dozen' ? 'selected' : '' %>>dozen</option>
+      <option value="piece" <%= product.unit === 'piece' ? 'selected' : '' %>>piece</option>
+      <option value="quintal" <%= product.unit === 'quintal' ? 'selected' : '' %>>quintal</option>
+    </select>
+
+    <!-- Price -->
+    <input 
+      type="number" 
+      name="price" 
+      placeholder="<%= __('marketplace.price') %>" 
+      value="<%= product.price %>" 
+      min="1" 
+      required
+    >
+
+    <!-- Image Upload -->
+    <p><strong><%= __('marketplace.current_image') %>:</strong></p>
+    <img src="<%= product.image %>" alt="Product Image" style="width:120px; border-radius:10px; margin-bottom:10px;">
+
+    <input 
+      type="file" 
+      name="image" 
+      accept="image/*"
+    >
+    <small><%= __('marketplace.upload_new_image_optional') %></small>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn-add">
+      <%= __('marketplace.update_product_btn') %>
+    </button>
+
+  </form>
+
+  <!-- Delete Button (Farmer Owner Only) -->
+  <% if (user && user._id.toString() === product.farmer._id.toString()) { %>
+    <form action="/marketplace/delete/<%= product._id %>" method="POST" onsubmit="return confirm('<%= __('marketplace.delete_confirm') %>');">
+      <button type="submit" class="btn btn-danger" style="width:100%; margin-top:10px;">
+        🗑️ <%= __('marketplace.delete_product_btn') %>
+      </button>
+    </form>
+  <% } %>
+
+</div>

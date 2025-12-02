@@ -1,47 +1,41 @@
 {
-"navbar": {
-  "home": "होम",
-  "about": "हमारे बारे में",
-  "contact": "संपर्क",
-  "marketplace": "मार्केटप्लेस",
-  "schemes": "सरकारी योजनाएँ",
-  "news": "समाचार",
-  "chat": "चैट",
-  "login": "लॉगिन",
-  "signup": "साइनअप",
-  "logout": "लॉगआउट",
-  "welcome_user": "स्वागत है"
-},
+  "navbar": {
+    "home": "होम",
+    "about": "हमारे बारे में",
+    "contact": "संपर्क",
+    "marketplace": "मार्केटप्लेस",
+    "schemes": "सरकारी योजनाएँ",
+    "news": "समाचार",
+    "chat": "चैट",
+    "login": "लॉगिन",
+    "signup": "साइनअप",
+    "logout": "लॉगआउट",
+    "welcome_user": "स्वागत है"
+  },
 
   "footer": {
-  "about_text": "किसानों को तकनीक से सशक्त बनाना। मार्केटप्लेस, मार्गदर्शन, चैट सेवाएँ और भी बहुत कुछ।",
-  "connect_with_us": "हमसे जुड़ें",
-  "rights": "सर्वाधिकार सुरक्षित",
-  "developed_by": "कृषि सेतु टीम द्वारा विकसित"
-  
+    "about_text": "किसानों को तकनीक से सशक्त बनाना। मार्केटप्लेस, मार्गदर्शन, चैट सेवाएँ और भी बहुत कुछ।",
+    "connect_with_us": "हमसे जुड़ें",
+    "rights": "सर्वाधिकार सुरक्षित",
+    "developed_by": "कृषि सेतु टीम द्वारा विकसित"
   },
 
   "home": {
-  "greeting": "नमस्ते",
-  
-  "marketplace_title": "मार्केटप्लेस",
-  "marketplace_desc": "ताज़ा कृषि उत्पाद सीधे खरीदें और बेचें।",
-
-  "news_title": "समाचार",
-  "news_desc": "नवीनतम कृषि अपडेट और सलाह।",
-
-  "schemes_title": "सरकारी योजनाएँ",
-  "schemes_desc": "सरकारी सहायता और सब्सिडी खोजें।",
-
-  "krushimitra_title": "कृषिमित्र",
-  "krushimitra_desc": "फसल सलाह और त्वरित खेती सहायता के लिए आपका AI साथी।",
-
-  "sidebusiness_title": "साइड बिज़नेस",
-  "sidebusiness_desc": "खेती के अलावा अतिरिक्त आय के लिए आइडियाज़।",
-
-  "kisantalk_title": "किसानटॉक",
-  "kisantalk_desc": "अन्य किसानों के साथ चैट और अनुभव साझा करें।"
-},
+    "greeting": "नमस्ते",
+    "guest": "अतिथि",
+    "marketplace_title": "मार्केटप्लेस",
+    "marketplace_desc": "ताज़ा कृषि उत्पाद सीधे खरीदें और बेचें।",
+    "news_title": "समाचार",
+    "news_desc": "नवीनतम कृषि अपडेट और सलाह।",
+    "schemes_title": "सरकारी योजनाएँ",
+    "schemes_desc": "सरकारी सहायता और सब्सिडी खोजें।",
+    "krushimitra_title": "कृषिमित्र",
+    "krushimitra_desc": "फसल सलाह और त्वरित खेती सहायता के लिए आपका AI साथी।",
+    "sidebusiness_title": "साइड बिज़नेस",
+    "sidebusiness_desc": "खेती के अलावा अतिरिक्त आय के लिए आइडियाज़।",
+    "kisantalk_title": "किसानटॉक",
+    "kisantalk_desc": "अन्य किसानों के साथ चैट करें और अनुभव साझा करें।"
+  },
 
   "auth": {
     "login_title": "अपने खाते में लॉगिन करें",
@@ -61,13 +55,24 @@
     "no_account": "खाता नहीं है?",
     "have_account": "पहले से खाता है?",
     "forgot_password": "पासवर्ड भूल गए?"
-
   },
 
   "marketplace": {
     "title": "मार्केटप्लेस",
     "all_products": "सभी उत्पाद",
     "add_product": "उत्पाद जोड़ें",
+    "your_product": "आपका उत्पाद",
+    "edit": "संपादित करें",
+    "delete": "हटाएँ",
+    "view_details": "विस्तार से देखें",
+
+    "edit_product_title": "उत्पाद संपादित करें",
+    "update_product_btn": "उत्पाद अपडेट करें",
+    "delete_product_btn": "उत्पाद हटाएँ",
+    "delete_confirm": "क्या आप वाकई इस उत्पाद को हटाना चाहते हैं?",
+    "current_image": "वर्तमान छवि",
+    "upload_new_image_optional": "नई छवि अपलोड करें (वैकल्पिक)",
+
     "product_name": "उत्पाद का नाम",
     "description": "विवरण",
     "quantity": "मात्रा",
@@ -76,18 +81,19 @@
     "category": "श्रेणी",
     "upload_image": "चित्र अपलोड करें",
     "submit": "जमा करें",
+
     "no_products": "अभी कोई उत्पाद उपलब्ध नहीं हैं।",
     "added_by": "द्वारा जोड़ा गया",
     "farmer_city": "किसान का शहर",
-    "view_details": "विस्तार से देखें",
+
     "cat_vegetables": "सब्जियाँ",
     "cat_fruits": "फल",
     "cat_grains": "अनाज",
     "cat_dairy": "दुग्ध उत्पाद",
     "cat_other": "अन्य",
+
     "unknown_farmer": "अज्ञात किसान",
     "available": "उपलब्ध"
-
   },
 
   "product_details": {
@@ -97,12 +103,12 @@
     "description": "विवरण",
     "farmer": "किसान",
     "city": "शहर",
-    "add_to_cart": "कार्ट में जोड़ें",
-    "back": "मार्केटप्लेस पर लौटें",
     "category": "श्रेणी",
+    "add_to_cart": "कार्ट में जोड़ें",
     "login_to_add": "कार्ट में जोड़ने के लिए लॉगिन करें",
-    "farmer_no_cart": "किसान कार्ट में सामान नहीं जोड़ सकते।"
-
+    "farmer_no_cart": "किसान कार्ट में सामान नहीं जोड़ सकते।",
+    "back": "मार्केटप्लेस पर लौटें",
+    "owner_note": "केवळ वही किसान जिसने यह उत्पाद जोड़ा है वही इसे संपादित या हटाकर सकता है।"
   },
 
   "cart": {
@@ -132,6 +138,4 @@
     "ask_here": "अपना प्रश्न यहाँ पूछें...",
     "send": "भेजें"
   }
-
- 
 }

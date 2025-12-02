@@ -4,7 +4,7 @@ const router = express.Router();
 router.get('/', (req, res) => {
   const username = req.session.user ? req.session.user.username : null;
 
-  res.render('home', { 
+  res.render('govt', { 
     title: 'Market | KrushiSetu',
     username,
     success_msg: req.flash('success_msg'),

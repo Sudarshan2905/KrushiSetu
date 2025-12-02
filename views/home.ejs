@@ -1,5 +1,5 @@
 <div class="greeting">
-  👋 <%= __('home.greeting') %>, <%= username %>.!
+  👋 <%= __('home.greeting') %>, <%= (username || (user && user.username) || __('home.guest')) %>!
 </div>
 
 <div class="modules-grid">
@@ -11,7 +11,8 @@
     <p><%= __('home.marketplace_desc') %></p>
   </div>
 
-  <% if (role === 'farmer') { %>
+<% if (user && user.role === 'farmer') { %>
+
 
     <!-- News -->
     <div class="module-card" onclick="window.location.href='/news'" style="cursor:pointer;">

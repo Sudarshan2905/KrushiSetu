@@ -1,45 +1,46 @@
 {
-"navbar": {
-  "home": "मुख्यपृष्ठ",
-  "about": "आमच्याबद्दल",
-  "contact": "संपर्क",
-  "marketplace": "मार्केटप्लेस",
-  "schemes": "शासकीय योजना",
-  "news": "बातम्या",
-  "chat": "चॅट",
-  "login": "लॉगिन",
-  "signup": "साइनअप",
-  "logout": "लॉगआउट",
-  "welcome_user": "स्वागत आहे"
-},
+  "navbar": {
+    "home": "मुख्यपृष्ठ",
+    "about": "आमच्याबद्दल",
+    "contact": "संपर्क",
+    "marketplace": "मार्केटप्लेस",
+    "schemes": "शासकीय योजना",
+    "news": "बातम्या",
+    "chat": "चॅट",
+    "login": "लॉगिन",
+    "signup": "साइनअप",
+    "logout": "लॉगआउट",
+    "welcome_user": "स्वागत आहे"
+  },
 
   "footer": {
     "about_text": "शेतकऱ्यांना तंत्रज्ञानाद्वारे सक्षम करणे. मार्केटप्लेस, मार्गदर्शन, चॅट सेवा आणि बरेच काही.",
     "connect_with_us": "आमच्याशी संपर्क साधा",
     "rights": "सर्व हक्क राखीव",
     "developed_by": "कृषीसेतू टीमद्वारे विकसित"
-    },
+  },
 
   "home": {
-  "greeting": "नमस्कार",
+    "greeting": "नमस्कार",
+    "guest": "अतिथी",
 
-  "marketplace_title": "मार्केटप्लेस",
-  "marketplace_desc": "ताजे शेतमालाची थेट खरेदी-विक्री करा.",
+    "marketplace_title": "मार्केटप्लेस",
+    "marketplace_desc": "ताज्या शेतमालाची थेट खरेदी–विक्री करा.",
 
-  "news_title": "बातम्या",
-  "news_desc": "नवीनतम कृषी अपडेट्स आणि सूचना.",
+    "news_title": "बातम्या",
+    "news_desc": "नवीनतम कृषी अपडेट्स आणि सूचना.",
 
-  "schemes_title": "शासकीय योजना",
-  "schemes_desc": "शासकीय मदत आणि अनुदाने शोधा.",
+    "schemes_title": "शासकीय योजना",
+    "schemes_desc": "शासकीय मदत व अनुदाने शोधा.",
 
-  "krushimitra_title": "कृषीमित्र",
-  "krushimitra_desc": "पीक सल्ला आणि जलद मदतीसाठी तुमचा AI मित्र.",
+    "krushimitra_title": "कृषीमित्र",
+    "krushimitra_desc": "पीक सल्ला आणि जलद मदतीसाठी तुमचा AI सहकारी.",
 
-  "sidebusiness_title": "पूरक व्यवसाय",
-  "sidebusiness_desc": "शेतीपलीकडे अतिरिक्त उत्पन्नासाठी कल्पना.",
+    "sidebusiness_title": "पूरक व्यवसाय",
+    "sidebusiness_desc": "शेतीबरोबर अतिरिक्त उत्पन्नासाठी कल्पना.",
 
-  "kisantalk_title": "किसानटॉक",
-  "kisantalk_desc": "इतर शेतकऱ्यांसोबत संवाद करा आणि अनुभव शेअर करा."
+    "kisantalk_title": "किसानटॉक",
+    "kisantalk_desc": "इतर शेतकऱ्यांशी बोला आणि अनुभव शेअर करा."
   },
 
   "auth": {
@@ -66,6 +67,18 @@
     "title": "मार्केटप्लेस",
     "all_products": "सर्व उत्पादने",
     "add_product": "उत्पादन जोडा",
+
+    "your_product": "आपले उत्पादन",
+    "edit": "संपादित करा",
+    "delete": "हटवा",
+
+    "edit_product_title": "उत्पादन संपादित करा",
+    "update_product_btn": "उत्पादन अद्यतनित करा",
+    "delete_product_btn": "उत्पादन हटवा",
+    "delete_confirm": "तुम्हाला नक्की हे उत्पादन हटवायचे आहे का?",
+    "current_image": "सध्याची प्रतिमा",
+    "upload_new_image_optional": "नवीन प्रतिमा अपलोड करा (ऐच्छिक)",
+
     "product_name": "उत्पादनाचे नाव",
     "description": "वर्णन",
     "quantity": "प्रमाण",
@@ -74,19 +87,20 @@
     "category": "श्रेणी",
     "upload_image": "प्रतिमा अपलोड करा",
     "submit": "सबमिट",
+
     "no_products": "सध्या कोणतीही उत्पादने उपलब्ध नाहीत.",
     "added_by": "यांनी जोडले",
     "farmer_city": "शेतकऱ्याचे शहर",
     "view_details": "तपशील पहा",
+
     "cat_vegetables": "भाजीपाला",
     "cat_fruits": "फळे",
     "cat_grains": "धान्य",
-    "cat_dairy": "दुग्धजन्य",
+    "cat_dairy": "दुग्धजन्य पदार्थ",
     "cat_other": "इतर",
+
     "unknown_farmer": "अज्ञात शेतकरी",
     "available": "उपलब्ध"
-
-
   },
 
   "product_details": {
@@ -96,12 +110,15 @@
     "description": "वर्णन",
     "farmer": "शेतकरी",
     "city": "शहर",
-    "add_to_cart": "कार्ट मध्ये जोडा",
-    "back": "मार्केटप्लेसकडे परत जा",
     "category": "श्रेणी",
-    "login_to_add": "कार्टमध्ये जोडण्यासाठी लॉगिन करा",
-    "farmer_no_cart": "शेतकरी कार्टमध्ये वस्तू जोडू शकत नाहीत."
 
+    "add_to_cart": "कार्टमध्ये जोडा",
+    "login_to_add": "कार्टमध्ये जोडण्यासाठी लॉगिन करा",
+    "farmer_no_cart": "शेतकरी कार्टमध्ये वस्तू जोडू शकत नाहीत.",
+
+    "back": "मार्केटप्लेसकडे परत जा",
+
+    "owner_note": "हे उत्पादन फक्त त्या शेतकऱ्याद्वारे संपादित किंवा हटवले जाऊ शकते ज्यांनी ते जोडले आहे."
   },
 
   "cart": {

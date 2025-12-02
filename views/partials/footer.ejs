@@ -1,33 +1,23 @@
 <footer class="main-footer">
-  <div class="container py-4 text-center text-md-start">
-    <div class="row">
-
-      <!-- Company Info -->
-      <div class="col-md-6 mb-3">
-        <h5 class="footer-title">
-          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
-          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;
-          &nbsp; &nbsp; &nbsp;&nbsp; &nbsp; &nbsp;&nbsp; 
-          KrushiSetu Pvt. Ltd.
-        </h5>
-        <p><%= __('footer.about_text') %></p>
-      </div>
-
-      <!-- Social Links -->
-      <div class="col-md-6 mb-3 text-md-end">
-        <h5 class="footer-title"><%= __('footer.connect_with_us') %></h5>
-
-        <a href="https://www.facebook.com" target="_blank" class="social-link">Facebook</a> |
-        <a href="https://www.linkedin.com" target="_blank" class="social-link">LinkedIn</a> |
-        <a href="https://www.instagram.com" target="_blank" class="social-link">Instagram</a>
-      </div>
-
+  <div class="footer-top container py-4">
+    <div class="footer-info">
+      <h5 class="footer-title">KrushiSetu Pvt. Ltd.</h5>
+      <p class="footer-desc"><%= __('footer.about_text') %></p>
     </div>
 
-    <hr style="border-color: rgba(33,33,33,0.2);" />
-
-    <div class="text-center small">
-      &copy; <%= new Date().getFullYear() %> KrushiSetu Pvt. Ltd. — <%= __('footer.rights') %>.
+    <div class="footer-social">
+      <h5 class="footer-title"><%= __('footer.connect_with_us') %></h5>
+      <div class="social-links">
+        <a class="social-link" href="https://www.facebook.com" target="_blank">Facebook</a>
+        <span class="divider">|</span>
+        <a class="social-link" href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+        <span class="divider">|</span>
+        <a class="social-link" href="https://www.instagram.com" target="_blank">Instagram</a>
+      </div>
     </div>
+  </div>
+
+  <div class="footer-bottom text-center py-3">
+    &copy; <%= new Date().getFullYear() %> KrushiSetu Pvt. Ltd. — <%= __('footer.rights') %>.
   </div>
 </footer>
