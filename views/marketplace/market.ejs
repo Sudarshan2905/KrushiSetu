@@ -8,7 +8,73 @@
     <% } %>
   </div>
 
+  <!-- ================= SEARCH + FILTER ================= -->
+  <!-- ================= CATEGORY TABS ================= -->
+
+<div class="category-tabs">
+
+  <a href="/marketplace?category=all" 
+     class="tab <%= category === 'all' ? 'active-tab' : '' %>">
+    All
+  </a>
+
+  <a href="/marketplace?category=fruits" 
+     class="tab <%= category === 'fruits' ? 'active-tab' : '' %>">
+    Fruits
+  </a>
+
+  <a href="/marketplace?category=vegetables" 
+     class="tab <%= category === 'vegetables' ? 'active-tab' : '' %>">
+    Vegetables
+  </a>
+
+  <a href="/marketplace?category=grains" 
+     class="tab <%= category === 'grains' ? 'active-tab' : '' %>">
+    Grains
+  </a>
+
+  <a href="/marketplace?category=dairy" 
+     class="tab <%= category === 'dairy' ? 'active-tab' : '' %>">
+    Dairy
+  </a>
+
+  <a href="/marketplace?category=others" 
+     class="tab <%= category === 'others' ? 'active-tab' : '' %>">
+    Others
+  </a>
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+
+<form method="GET" action="/marketplace" class="search-filter-box">
+
+  <input 
+    type="hidden" 
+    name="category" 
+    value="<%= category %>">
+
+  <input 
+    type="text"
+    name="search"
+    class="search-input"
+    placeholder="🔍 Search products..."
+    value="<%= search %>">
+
+  <button type="submit" class="btn-filter">
+    Search
+  </button>
+
+</form>
+
+  <!-- Product Count -->
+  <p class="product-count">
+    Showing <strong><%= products.length %></strong> products
+  </p>
+
   <% if (products && products.length > 0) { %>
+
     <div class="product-grid" role="list">
 
       <% products.forEach(product => { 
@@ -16,32 +82,31 @@
            const isOwner = user && farmerId && String(user._id) === String(farmerId);
       %>
 
-        <article class="product-card" role="listitem" aria-labelledby="p-<%= product._id %>-title">
+        <article class="product-card">
 
           <% if (isOwner) { %>
-            <span class="badge-owner"><%= __('marketplace.your_product') || 'Your Product' %></span>
+            <span class="badge-owner">Your Product</span>
           <% } %>
 
           <img src="<%= product.image %>" alt="<%= product.productName %>" loading="lazy">
 
-          <h3 id="p-<%= product._id %>-title"><%= product.productName %></h3>
+          <h3><%= product.productName %></h3>
 
           <p class="muted small">
             👨‍🌾 
-            <%= product.farmer?.username || __('marketplace.unknown_farmer') %>
-            —
-            <%= product.farmer?.city || '-' %>
+            <%= product.farmer?.username %> —
+            <%= product.farmer?.city %>
           </p>
 
           <p class="price">₹<%= product.price %> / <%= product.unit %></p>
 
           <p class="small">
-            <%= product.quantity %> <%= product.unit %> · <%= __('marketplace.available') %>
+            <%= product.quantity %> <%= product.unit %> available
           </p>
 
           <div class="card-actions">
             <a href="/marketplace/<%= product._id %>" class="btn-view">
-              <%= __('marketplace.view_details') %>
+              View Details
             </a>
           </div>
 
@@ -54,7 +119,7 @@
   <% } else { %>
 
     <div class="no-products">
-      <p>🌾 <%= __('marketplace.no_products') %></p>
+      🌾 No products found.
     </div>
 
   <% } %>

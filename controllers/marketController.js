@@ -2,7 +2,6 @@
 const Product = require('../models/productModel');
 const fs = require('fs');
 const path = require('path');
-const asyncHandler = require('../utils/asyncHandler');
 
 // Helper: is current user owner of product
 function isOwner(req, product) {
@@ -11,11 +10,36 @@ function isOwner(req, product) {
   const ownerId = product.farmer && String(product.farmer._id ? product.farmer._id : product.farmer);
   return sessId === ownerId;
 }
-
-// GET /marketplace
+// =======================================================
+// ✅ FIXED: GET /marketplace (Search + Filter)
+// =======================================================
 exports.getMarketplace = async (req, res) => {
-  const products = await Product.find().populate('farmer', 'username city').lean();
-  res.render('marketplace/market', { title: 'Marketplace', products });
+  const { search, category } = req.query;
+
+  let query = {};
+
+  // 🔍 Search by product name
+  if (search && search.trim() !== '') {
+    query.productName = { $regex: search.trim(), $options: 'i' };
+  }
+
+  // 🏷 Category filter (case-insensitive)
+  if (category && category !== 'all') {
+    query.category = { $regex: `^${category}$`, $options: 'i' };
+  }
+
+  const products = await Product.find(query)
+    .populate('farmer', 'username city')
+    .sort({ createdAt: -1 })
+    .lean();
+
+  res.render('marketplace/market', {
+    title: 'Marketplace',
+    products,
+    user: req.session.user || null,
+    search: search || '',
+    category: category || 'all'
+  });
 };
 
 // GET /marketplace/:id
