@@ -11,26 +11,34 @@ function isOwner(req, product) {
   return sessId === ownerId;
 }
 // =======================================================
-// ✅ FIXED: GET /marketplace (Search + Filter)
+// ✅ GET /marketplace (Search + Filter + Sorting)
 // =======================================================
 exports.getMarketplace = async (req, res) => {
-  const { search, category } = req.query;
+  const { search, category, sort } = req.query;
 
   let query = {};
+  let sortOption = { createdAt: -1 }; // default latest
 
-  // 🔍 Search by product name
+  // 🔍 Search
   if (search && search.trim() !== '') {
     query.productName = { $regex: search.trim(), $options: 'i' };
   }
 
-  // 🏷 Category filter (case-insensitive)
+  // 🏷 Category filter
   if (category && category !== 'all') {
     query.category = { $regex: `^${category}$`, $options: 'i' };
   }
 
+  // 💰 Sorting
+  if (sort === 'low') {
+    sortOption = { price: 1 };
+  } else if (sort === 'high') {
+    sortOption = { price: -1 };
+  }
+
   const products = await Product.find(query)
     .populate('farmer', 'username city')
-    .sort({ createdAt: -1 })
+    .sort(sortOption)
     .lean();
 
   res.render('marketplace/market', {
@@ -38,7 +46,8 @@ exports.getMarketplace = async (req, res) => {
     products,
     user: req.session.user || null,
     search: search || '',
-    category: category || 'all'
+    category: category || 'all',
+    sort: sort || ''
   });
 };
 
