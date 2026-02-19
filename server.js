@@ -108,6 +108,8 @@ app.use('/insights/weather', weatherRoutes);
 const marketPriceRoutes = require("./routes/marketPriceRoutes");
 app.use("/insights/market-prices", marketPriceRoutes);
 app.use("/insights/news", require("./routes/newsRoutes"));
+const sideBusinessRoutes = require("./routes/sideBusinessRoutes");
+app.use("/side-business", sideBusinessRoutes);
 app.use('/schemes', require('./routes/schemes'));
 app.use('/chat', require('./routes/chat'));
 app.use('/', require('./routes/auth')); // auth routes (login/signup/logout)

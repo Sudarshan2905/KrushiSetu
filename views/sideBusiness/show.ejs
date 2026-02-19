@@ -1,0 +1,49 @@
+<link rel="stylesheet" href="/css/sideBusiness.css">
+
+<div class="sb-container">
+
+  <a href="/side-business" class="sb-back-btn">← Back to Ideas</a>
+
+  <div class="sb-detail-card">
+
+    <h2 class="sb-detail-title">
+      <%= business.title %>
+    </h2>
+
+    <p class="sb-detail-category">
+      Category: <strong><%= business.category %></strong>
+    </p>
+
+    <div class="sb-info-grid">
+
+      <div class="sb-info-box">
+        <span>💰 Investment Required</span>
+        <p><%= business.investmentRequired %></p>
+      </div>
+
+      <div class="sb-info-box highlight-income">
+        <span>📈 Expected Monthly Income</span>
+        <p><%= business.expectedMonthlyIncome %></p>
+      </div>
+
+      <div class="sb-info-box">
+        <span>⚙ Difficulty Level</span>
+        <p><%= business.difficultyLevel %></p>
+      </div>
+
+    </div>
+
+    <div class="sb-description">
+      <h3>About This Business</h3>
+      <p><%= business.description %></p>
+    </div>
+
+    <% if (business.governmentSubsidyAvailable) { %>
+      <div class="sb-subsidy-box">
+        <h3>🏛 Government Subsidy Available</h3>
+        <p><%= business.subsidyDetails %></p>
+      </div>
+    <% } %>
+
+  </div>
+</div>
