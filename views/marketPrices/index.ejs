@@ -1,0 +1,71 @@
+<link rel="stylesheet" href="/css/marketPrices.css">
+
+<div class="market-container">
+
+  <h2 class="market-title">Live Market Prices (APMC)</h2>
+
+<div class="market-filter-wrapper">
+  <form method="GET" action="/insights/market-prices" class="market-filter-form">
+
+    <input 
+      type="text"
+      name="commodity"
+      placeholder="Search commodity (e.g. Tomato)"
+      value="<%= selectedCommodity %>"
+    />
+
+    <select name="market">
+      <option value="">All Markets</option>
+      <% markets.forEach(m => { %>
+        <option value="<%= m %>" 
+          <%= selectedMarket === m ? "selected" : "" %>>
+          <%= m %>
+        </option>
+      <% }) %>
+    </select>
+
+    <button type="submit">🔍 Search</button>
+
+  </form>
+</div>
+
+  <% if (prices.length === 0) { %>
+    <div class="market-empty">
+      No market data found.
+    </div>
+  <% } else { %>
+
+  <div class="market-table-wrapper">
+    <table class="market-table">
+      <thead>
+        <tr>
+          <th>Commodity</th>
+          <th>Market</th>
+          <th>Min ₹</th>
+          <th>Max ₹</th>
+          <th>Modal ₹</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% prices.forEach(price => { %>
+            <tr>
+            <td data-label="Commodity"><%= price.commodity %></td>
+            <td data-label="Market"><%= price.market %></td>
+            <td data-label="Min ₹">₹ <%= price.minPrice %></td>
+            <td data-label="Max ₹">₹ <%= price.maxPrice %></td>
+            <td data-label="Modal ₹" class="highlight">
+                ₹ <%= price.modalPrice %>
+            </td>
+            <td data-label="Date">
+                <%= new Date(price.date).toLocaleDateString("en-IN") %>
+            </td>
+            </tr>
+        <% }) %>
+        </tbody>
+    </table>
+  </div>
+
+  <% } %>
+
+</div>

@@ -1,0 +1,24 @@
+<div class="news-show-container">
+
+  <div class="news-show-card">
+
+    <img src="<%= article.image %>" alt="news image">
+
+    <span class="news-show-category"><%= article.category %></span>
+
+    <h2><%= article.title %></h2>
+
+    <p class="news-show-date">
+      Published on 
+      <%= new Date(article.publishedAt).toLocaleDateString() %>
+    </p>
+
+    <div class="news-show-content">
+      <%= article.content %>
+    </div>
+
+    <a href="/insights/news" class="back-btn">← Back to News</a>
+
+  </div>
+
+</div>

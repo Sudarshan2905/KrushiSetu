@@ -1,0 +1,36 @@
+<div class="news-container">
+
+  <h2 class="news-title">Latest Agriculture News</h2>
+
+  <div class="news-filter">
+    <form method="GET">
+        <select name="category" onchange="this.form.submit()">
+        <option value="All" <%= selectedCategory === "All" ? "selected" : "" %>>All Categories</option>
+        <option value="Market" <%= selectedCategory === "Market" ? "selected" : "" %>>Market</option>
+        <option value="Weather" <%= selectedCategory === "Weather" ? "selected" : "" %>>Weather</option>
+        <option value="Government" <%= selectedCategory === "Government" ? "selected" : "" %>>Government</option>
+        <option value="Technology" <%= selectedCategory === "Technology" ? "selected" : "" %>>Technology</option>
+        <option value="General" <%= selectedCategory === "General" ? "selected" : "" %>>General</option>
+        </select>
+    </form>
+  </div>
+
+  <div class="news-grid">
+    <% if(news.length === 0) { %>
+      <div class="news-empty">No news available.</div>
+    <% } %>
+
+    <% news.forEach(item => { %>
+      <div class="news-card">
+        <img src="<%= item.image %>" alt="news image">
+        <div class="news-content">
+          <span class="news-category"><%= item.category %></span>
+          <h3><%= item.title %></h3>
+          <p><%= item.content.substring(0, 100) %>...</p>
+          <a href="/insights/news/<%= item._id %>" class="read-more">Read More</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</div>

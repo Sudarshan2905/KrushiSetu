@@ -1,0 +1,99 @@
+<div class="weather-search-wrapper">
+  <form method="GET" action="/insights/weather" class="weather-search-form">
+    <input 
+      type="text" 
+      name="city" 
+      placeholder="Search city (e.g. Pune, Mumbai)"
+      value="<%= weather ? weather.city : '' %>"
+      required
+    />
+    <button type="submit">
+      🔍 Search
+    </button>
+  </form>
+</div>
+
+<% if (weather) { %>
+
+<div class="weather-wrapper">
+
+  <!-- Header -->
+  <div class="weather-header">
+    <h2>Today's Weather – <%= weather.city %></h2>
+    <span class="weather-condition">
+      <%= weather.description.charAt(0).toUpperCase() + weather.description.slice(1) %>
+    </span>
+  </div>
+
+  <!-- Main Row -->
+  <div class="weather-main-row">
+    
+    <div class="weather-left">
+      <% 
+        let iconEmoji = "☀️";
+        const condition = weather.condition.toLowerCase();
+
+        if(condition.includes("cloud")) iconEmoji = "☁️";
+        else if(condition.includes("rain") || condition.includes("drizzle")) iconEmoji = "🌧️";
+        else if(condition.includes("thunder")) iconEmoji = "⛈️";
+        else if(condition.includes("mist") || condition.includes("haze") || condition.includes("smoke")) iconEmoji = "🌫️";
+      %>
+      <div class="weather-emoji"><%= iconEmoji %></div>
+    </div>
+
+    <div class="weather-right">
+
+      <p class="weather-date">
+        <%= new Date().toLocaleDateString("en-US", { weekday: 'long', day: 'numeric', month: 'long' }) %>
+      </p>
+
+      <h1><%= weather.temperature %>°C</h1>
+      <p>Feels like <%= weather.feelsLike %>°C</p>
+
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="weather-stats">
+
+    <div class="stat">
+      <div class="stat-icon">💧</div>
+      <div class="stat-value"><%= weather.humidity %>%</div>
+      <div class="stat-label">Humidity</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🌬</div>
+      <div class="stat-value"><%= weather.wind %> km/h</div>
+      <div class="stat-label">Wind</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">🌡️</div>
+      <div class="stat-value"><%= weather.pressure %> hPa</div>
+      <div class="stat-label">Pressure</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-icon">☁️</div>
+      <div class="stat-value"><%= weather.condition %></div>
+      <div class="stat-label">Condition</div>
+    </div>
+
+  </div>
+
+</div>
+
+<% } %>  <!-- IMPORTANT: closing weather if -->
+
+<% if (error) { %>
+
+<div class="weather-error-card">
+    <div class="error-icon">⚠️</div>
+    <h3>City Not Found</h3>
+    <p><%= error %></p>
+</div>
+
+<% } %>

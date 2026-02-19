@@ -14,7 +14,6 @@ const methodOverride = require('method-override');
 
 
 
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -102,7 +101,13 @@ app.use(expressLayouts);
 // -----------------------------
 app.use('/', require('./routes/index'));
 app.use('/marketplace', require('./routes/marketRoutes'));
-app.use('/news', require('./routes/news'));
+// app.use('/news', require('./routes/newsRoutes'));
+app.use('/insights', require('./routes/insightsRoutes'));
+const weatherRoutes = require('./routes/weatherRoutes');
+app.use('/insights/weather', weatherRoutes);
+const marketPriceRoutes = require("./routes/marketPriceRoutes");
+app.use("/insights/market-prices", marketPriceRoutes);
+app.use("/insights/news", require("./routes/newsRoutes"));
 app.use('/schemes', require('./routes/schemes'));
 app.use('/chat', require('./routes/chat'));
 app.use('/', require('./routes/auth')); // auth routes (login/signup/logout)
