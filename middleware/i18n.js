@@ -2,27 +2,35 @@ const fs = require('fs');
 const path = require('path');
 
 module.exports = (req, res, next) => {
-    // Selected language from session OR default English
-    const lang = req.session.language || 'en';
 
-    // Load the correct JSON file
-    const filePath = path.join(__dirname, '..', 'locales', `${lang}.json`);
-    const rawData = fs.readFileSync(filePath, 'utf8');
-    const translations = JSON.parse(rawData);
+    const lang = req.session.language;
 
-    // Make translation function available in all EJS files
+    let translations = {};
+
+    if (lang) {
+        try {
+            const filePath = path.join(__dirname, '..', 'locales', `${lang}.json`);
+            const rawData = fs.readFileSync(filePath, 'utf8');
+            translations = JSON.parse(rawData);
+        } catch (err) {
+            console.error("Translation error:", err);
+        }
+    }
+
+    // ✅ ALWAYS define __
     res.locals.__ = (key) => {
         const parts = key.split('.');
         let current = translations;
+
         for (let p of parts) {
-            if (current[p] === undefined) return key; // key not found
+            if (!current || current[p] === undefined) return key;
             current = current[p];
         }
+
         return current;
     };
 
-    // Pass current language to EJS (for active button)
-    res.locals.currentLang = lang;
+    res.locals.currentLang = lang || null;
 
     next();
 };

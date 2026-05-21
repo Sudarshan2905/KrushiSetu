@@ -153,18 +153,19 @@ exports.loginUser = asyncHandler(async (req, res) => {
 // ---------------------------------------------
 exports.logoutUser = (req, res) => {
   if (!req.session.user) {
-    req.flash('warning_msg', 'You are already logged out.');
-    return res.redirect('/login');
+    return res.redirect('/select-language');
   }
-
-  req.flash('success_msg', 'Logged out successfully!');
 
   req.session.destroy(err => {
     if (err) {
-      console.error('Session destroy error:', err);
-      req.flash('error_msg', 'Something went wrong. Try again.');
+      console.error(err);
       return res.redirect('/');
     }
-    res.redirect('/login');
+
+    // 🔥 ALSO CLEAR LANGUAGE
+    res.clearCookie('connect.sid');
+
+    // ✅ REDIRECT TO LANGUAGE PAGE
+    res.redirect('/select-language');
   });
 };

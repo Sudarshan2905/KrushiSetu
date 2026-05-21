@@ -22,35 +22,39 @@
 
         
 
-        <% if (user) { %>
+      <% if (currentLang) { %>
 
-          <li class="nav-item">
-            <a class="nav-link" href="/"><%= __('navbar.home') %></a>
-          </li>
+  <% if (user) { %>
 
-          <li class="nav-item">
-            <a class="nav-link" href="/about"><%= __('navbar.about') %></a>
-          </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/"><%= __('navbar.home') %></a>
+    </li>
 
-          <li class="nav-item">
-            <a class="nav-link" href="/contact"><%= __('navbar.contact') %></a>
-          </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/about"><%= __('navbar.about') %></a>
+    </li>
 
-          <li class="nav-item">
-            <a class="nav-link btn btn-outline-danger" href="/logout"><%= __('navbar.logout') %></a>
-          </li>
+    <li class="nav-item">
+      <a class="nav-link" href="/contact"><%= __('navbar.contact') %></a>
+    </li>
 
-        <% } else { %>
+    <li class="nav-item">
+      <a class="nav-link btn btn-outline-danger" href="/logout"><%= __('navbar.logout') %></a>
+    </li>
 
-          <li class="nav-item">
-            <a class="nav-link btn btn-outline-success" href="/login"><%= __('navbar.login') %></a>
-          </li>
+  <% } else { %>
 
-          <li class="nav-item">
-            <a class="nav-link btn btn-outline-primary" href="/signup"><%= __('navbar.signup') %></a>
-          </li>
+    <li class="nav-item">
+      <a class="nav-link btn btn-outline-success" href="/login"><%= __('navbar.login') %></a>
+    </li>
 
-        <% } %>
+    <li class="nav-item">
+      <a class="nav-link btn btn-outline-primary" href="/signup"><%= __('navbar.signup') %></a>
+    </li>
+
+  <% } %>
+
+<% } %>
 
       </ul>
 

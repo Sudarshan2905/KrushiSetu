@@ -1,0 +1,133 @@
+<section class="about-hero">
+  <h1>🌾 KrushiSetu</h1>
+  <p>Connecting Farmers, Empowering Agriculture</p>
+</section>
+
+<section class="about-content">
+  <h2>About KrushiSetu</h2>
+
+  <p>
+    KrushiSetu is a smart agriculture platform designed to bridge the gap between farmers and customers.
+    It provides a digital marketplace, real-time agricultural insights, government scheme awareness,
+    and community support for farmers across India.
+  </p>
+
+  <p>
+    Our goal is to empower farmers with technology, increase their income opportunities,
+    and provide easy access to information and services in their local language.
+  </p>
+</section>
+
+<section class="about-mission">
+  <div class="card">
+    <h3>🎯 Our Mission</h3>
+    <p>
+      To empower farmers with accessible technology, enabling them to make informed decisions,
+      increase productivity, and improve their livelihood.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>🚀 Our Vision</h3>
+    <p>
+      To create a unified digital ecosystem where farmers can sell, learn, connect, and grow
+      using modern tools and insights.
+    </p>
+  </div>
+</section>
+
+<section class="features">
+  <h2>✨ Key Features</h2>
+
+  <div class="feature-grid">
+
+    <div class="feature-card">
+      <h4>🛒 Marketplace</h4>
+      <p>Sell and buy agricultural products directly without middlemen.</p>
+    </div>
+
+    <div class="feature-card">
+      <h4>🌦 Insights</h4>
+      <p>Get weather updates, market prices, and latest agriculture news.</p>
+    </div>
+
+    <div class="feature-card">
+      <h4>📜 Government Schemes</h4>
+      <p>Access useful government schemes and subsidies for farmers.</p>
+    </div>
+
+    <div class="feature-card">
+      <h4>🤖 KrushiMitra</h4>
+      <p>AI-based chatbot for farming advice and quick help.</p>
+    </div>
+
+    <div class="feature-card">
+      <h4>💡 Side Business</h4>
+      <p>Explore additional income opportunities beyond farming.</p>
+    </div>
+
+    <div class="feature-card">
+      <h4>💬 KrushiChat</h4>
+      <p>Connect and chat with other farmers to share knowledge.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="why">
+  <h2>🌍 Why KrushiSetu?</h2>
+
+  <ul>
+    <li>✔ Supports multiple languages (Marathi, Hindi, English)</li>
+    <li>✔ Works offline using PWA technology</li>
+    <li>✔ Simple and farmer-friendly design</li>
+    <li>✔ Real-time data and insights</li>
+  </ul>
+</section>
+
+
+
+
+<hr>
+
+<h2 style="text-align:center;">💬 Farmer Feedback</h2>
+
+<div class="feedback-container">
+
+  <% if (feedbacks.length === 0) { %>
+    <p>No feedback yet.</p>
+  <% } %>
+
+  <% feedbacks.forEach(f => { %>
+    <div class="feedback-card">
+      <h4><%= f.name %></h4>
+      <p><%= "⭐".repeat(f.rating) %></p>
+      <p><%= f.message %></p>
+      <small><%= f.createdAt.toDateString() %></small>
+    </div>
+  <% }) %>
+
+</div>
+
+<hr>
+
+<h2 style="text-align:center;">📝 Give Feedback</h2>
+
+<form action="/feedback" method="POST" class="feedback-form">
+
+  <input type="text" name="name" placeholder="Your Name" required>
+
+  <select name="rating">
+    <option value="5">⭐⭐⭐⭐⭐</option>
+    <option value="4">⭐⭐⭐⭐</option>
+    <option value="3">⭐⭐⭐</option>
+    <option value="2">⭐⭐</option>
+    <option value="1">⭐</option>
+  </select>
+
+  <textarea name="message" placeholder="Write your feedback..." required></textarea>
+
+  <button type="submit">Submit Feedback</button>
+
+</form>
+

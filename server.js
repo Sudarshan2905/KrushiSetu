@@ -72,6 +72,21 @@ app.use(flash());
 app.use(langMiddleware);
 
 // -----------------------------
+// 🔥 FORCE LANGUAGE SELECTION FIRST
+// -----------------------------
+app.use((req, res, next) => {
+  const publicPaths = ['/select-language', '/set-language', '/login', '/signup'];
+
+
+  const isPublic = publicPaths.some(path => req.path.startsWith(path));
+
+  if (!req.session.language && !isPublic) {
+    return res.redirect('/select-language');
+  }
+
+  next();
+});
+// -----------------------------
 // Make flash + user data available in all EJS views
 // (safe defaults so templates don't crash)
 // -----------------------------
@@ -113,6 +128,8 @@ app.use("/side-business", sideBusinessRoutes);
 app.use('/schemes', require('./routes/schemes'));
 app.use('/chat', require('./routes/chat'));
 app.use('/', require('./routes/auth')); // auth routes (login/signup/logout)
+app.use('/', require('./routes/languageRoutes'));
+app.use('/', require('./routes/feedbackRoutes'));
 
 // -----------------------------
 // 404 (Not Found)
