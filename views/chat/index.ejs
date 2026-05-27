@@ -1,0 +1,285 @@
+<div class="kisantalk-container">
+
+
+  <!-- =========================
+       SIDEBAR
+  ========================== -->
+
+  <div class="chat-sidebar <%= selectedFarmer ? 'hide-mobile' : '' %>">
+
+    <div class="sidebar-header">
+
+      <h2>
+        🧑‍🌾💬 KisanTalk
+      </h2>
+
+      <input
+        type="text"
+        placeholder="Search farmer..."
+        class="chat-search"
+      >
+
+    </div>
+
+
+    <!-- FARMERS -->
+
+    <div class="farmers-list">
+
+      <% farmers.forEach(farmer => { %>
+
+        <div
+          class="farmer-item"
+          data-name="<%= farmer.username.toLowerCase() %>"
+          data-mobile="<%= farmer.mobile %>"
+          onclick="window.location.href='/chat/<%= farmer._id %>'"
+        >
+
+          <div class="farmer-avatar">
+            🧑‍🌾
+          </div>
+
+          <div class="farmer-info">
+
+            <div class="farmer-top">
+
+                <h5 class="farmer-name">
+                <%= farmer.username %>
+                </h5>
+
+                <span
+                  class="unread-count"
+                  id="unread-<%= farmer._id %>"
+
+                  style=" <%= farmer.unreadCount > 0
+                    ? 'display:flex'
+                    : 'display:none'
+                    %>
+                  "
+                >
+
+                  <%= farmer.unreadCount %>
+
+                </span>
+
+            </div>
+
+            <p class="last-message">
+
+              <%= farmer.lastMessage %>
+
+            </p>
+
+            </div>
+
+        </div>
+
+      <% }) %>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================
+       RIGHT CHAT AREA
+  ========================== -->
+
+  <div class="chat-area <%= selectedFarmer ? 'show-mobile-chat' : '' %>">
+
+
+    <% if(selectedFarmer){ %>
+
+      <!-- CHAT HEADER -->
+
+      <div class="chat-topbar">
+
+        <div class="chat-user-info">
+            <div class="mobile-back-btn"
+                onclick="window.location.href='/chat'"
+                >
+                 ←
+            </div>
+
+          <div class="farmer-avatar">
+            🧑‍🌾
+          </div>
+
+          <div>
+
+            <h4>
+              <%= selectedFarmer.username %>
+            </h4>
+
+            <p>
+              Active now
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- CHAT BOX -->
+
+      <div id="chat-box">
+
+        <% messages.forEach(msg => { %>
+
+          <div
+            class="
+              chat-message
+              <%= String(msg.sender) === String(senderId)
+              ? 'sent'
+              : 'received'
+              %>
+            "
+          >
+
+            <div class="message-text">
+
+              <%= msg.message %>
+
+            </div>
+
+            <span class="message-time">
+
+              <%= new Date(msg.createdAt)
+                  .toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                  })
+              %>
+
+            </span>
+
+            <div class="message-time">
+
+              <%= new Date(msg.createdAt)
+              .toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit'
+              }) %>
+
+            </div>
+
+          </div>
+
+        <% }) %>
+
+      </div>
+
+
+      <!-- INPUT -->
+
+      <div class="chat-input-area">
+
+        <input
+          type="text"
+          id="message"
+          placeholder="Type message..."
+        >
+
+        <button
+          onclick="sendMessage()"
+          class="chat-send-btn"
+        >
+          Send
+        </button>
+
+      </div>
+
+
+      <script>
+
+        const senderId =
+        "<%= senderId %>";
+
+        const receiverId =
+        "<%= receiverId %>";
+
+      </script>
+
+      <script src="/socket.io/socket.io.js"></script>
+      <script src="/js/privateChat.js"></script>
+
+
+    <% } else { %>
+
+
+      <!-- EMPTY CHAT -->
+
+      <div class="empty-chat">
+
+        <div class="empty-icon">
+          💬
+        </div>
+
+        <h2>
+          Welcome to KisanTalk
+        </h2>
+
+        <p>
+          Chat & share with fellow farmers and grow together.
+        </p>
+
+      </div>
+
+    <% } %>
+
+  </div>
+
+</div>
+
+
+
+<!-- =========================
+LIVE SEARCH
+========================= -->
+
+<script>
+
+const searchInput =
+document.querySelector(".chat-search");
+
+const farmerItems =
+document.querySelectorAll(".farmer-item");
+
+
+searchInput.addEventListener("keyup", () => {
+
+  const value =
+  searchInput.value.toLowerCase();
+
+  farmerItems.forEach(item => {
+
+    const farmerName =
+    item.dataset.name;
+
+    const farmerMobile =
+    item.dataset.mobile;
+
+    if(
+      farmerName.includes(value)
+      ||
+      farmerMobile.includes(value)
+    ){
+
+      item.style.display = "flex";
+
+    }
+
+    else{
+
+      item.style.display = "none";
+
+    }
+
+  });
+
+});
+
+</script>

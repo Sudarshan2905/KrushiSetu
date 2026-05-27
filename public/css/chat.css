@@ -1,0 +1,780 @@
+/* =========================
+BODY
+========================= */
+
+body{
+  background: #f4f7f2;
+}
+
+
+/* =========================
+MAIN CONTAINER
+========================= */
+
+.kisantalk-container{
+
+  display: flex;
+
+  width: 100%;
+
+  height: calc(100vh - 90px);
+
+  background: white;
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+
+}
+
+
+/* =========================
+LEFT SIDEBAR
+========================= */
+
+.chat-sidebar{
+
+  width: 340px;
+
+  min-width: 320px;
+
+  max-width: 380px;
+
+  background: #fcfcfc;
+
+  border-right: 1px solid #e5e5e5;
+
+  display: flex;
+
+  flex-direction: column;
+
+}
+
+
+/* =========================
+SIDEBAR HEADER
+========================= */
+
+.sidebar-header{
+
+  padding: 22px;
+
+  border-bottom: 1px solid #ececec;
+
+}
+
+
+.sidebar-header h2{
+
+  color: #2e7d32;
+
+  font-weight: 700;
+
+  font-size: 2.2rem;
+
+  margin-bottom: 18px;
+
+}
+
+
+/* =========================
+SEARCH BOX
+========================= */
+
+.chat-search{
+
+  width: 100%;
+
+  padding: 13px 15px;
+
+  border-radius: 14px;
+
+  border: 1px solid #dcdcdc;
+
+  background: #fafafa;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: 0.3s ease;
+
+}
+
+
+.chat-search:focus{
+
+  border-color: #81c784;
+
+  box-shadow: 0 0 0 4px rgba(129,199,132,0.2);
+
+}
+
+
+/* =========================
+FARMERS LIST
+========================= */
+
+.farmers-list{
+
+  overflow-y: auto;
+
+  flex: 1;
+
+}
+
+
+/* =========================
+FARMER ITEM
+========================= */
+
+.farmer-item{
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 18px 20px;
+
+  cursor: pointer;
+
+  transition: 0.25s ease;
+
+  border-bottom: 1px solid #f1f1f1;
+
+}
+
+
+.farmer-item:hover{
+
+  background: #f8faf7;
+
+}
+
+
+/* =========================
+AVATAR
+========================= */
+
+.farmer-avatar{
+
+  width: 58px;
+
+  height: 58px;
+
+  border-radius: 50%;
+
+  background: #f1f5ef;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 28px;
+
+  flex-shrink: 0;
+
+}
+
+
+/* =========================
+FARMER INFO
+========================= */
+.farmer-info{
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+
+}
+
+
+.farmer-name{
+
+  margin: 0;
+
+  font-size: 22px;
+
+  font-weight: 600;
+
+  color: #5d4037;
+
+}
+
+
+.farmer-mobile{
+
+  margin: 2px 0 0;
+
+  font-size: 14px;
+
+  color: #888;
+
+}
+
+
+/* =========================
+RIGHT CHAT AREA
+========================= */
+
+.chat-area{
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: #efeae2;
+
+  min-width: 0;
+
+}
+
+
+/* =========================
+CHAT TOPBAR
+========================= */
+
+.chat-topbar{
+
+  padding: 14px 20px;
+
+  border-bottom: 1px solid #ddd;
+
+  background: #f0f2f5;
+
+}
+
+
+.chat-user-info{
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+}
+
+
+.chat-user-info h4{
+
+  margin: 0;
+
+  color: #5d4037;
+
+  font-size: 22px;
+
+}
+
+
+.chat-user-info p{
+
+  margin: 0;
+
+  font-size: 14px;
+
+  color: #888;
+
+}
+
+
+/* =========================
+CHAT BOX
+========================= */
+
+#chat-box{
+
+  flex: 1;
+
+  overflow-y: auto;
+
+  padding: 22px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+
+  background: #efeae2;
+
+}
+
+
+/* =========================
+MESSAGES
+========================= */
+
+.chat-message{
+
+  position: relative;
+
+  padding: 10px 14px 22px 14px;
+
+  border-radius: 12px;
+
+  max-width: 320px;
+
+  width: fit-content;
+
+  font-size: 16px;
+
+  line-height: 1.4;
+
+  overflow-wrap: break-word;
+
+  word-break: break-word;
+
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+
+}
+
+/* =========================
+UNREAD BADGE
+========================= */
+
+.farmer-top{
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  width: 100%;
+
+}
+
+.unread-count{
+
+  min-width: 24px;
+
+  height: 24px;
+
+  background: #25D366;
+
+  color: white;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  margin-left: 14px;
+
+  flex-shrink: 0;
+
+}
+
+
+/* =========================
+SENDER MESSAGE
+========================= */
+
+.chat-message.sent{
+
+  align-self: flex-end;
+
+  background: #dcf8c6;
+
+  color: #222;
+
+  border-bottom-right-radius: 5px;
+
+}
+
+
+/* =========================
+RECEIVER MESSAGE
+========================= */
+
+.chat-message.received{
+
+  align-self: flex-start;
+
+  background: white;
+
+  color: #222;
+
+  border-bottom-left-radius: 5px;
+
+}
+
+.message-time{
+
+  position: absolute;
+
+  bottom: 6px;
+
+  right: 10px;
+
+  font-size: 12px;
+
+  color: #667781;
+
+  line-height: 1;
+
+}
+.last-message{
+
+  margin: 4px 0 0;
+
+  font-size: 14px;
+
+  color: #777;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  max-width: 220px;
+
+}
+
+.message-text{
+
+  display: block;
+
+  padding-right: 4rem;
+  padding-bottom: 0;
+
+}
+
+
+/* =========================
+INPUT AREA
+========================= */
+
+.chat-input-area{
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 14px 18px;
+
+  background: #f0f2f5;
+
+  border-top: 1px solid #ddd;
+
+}
+
+
+.chat-input-area input{
+
+  flex: 1;
+
+  padding: 14px 18px;
+
+  border-radius: 30px;
+
+  border: 1px solid #ddd;
+
+  outline: none;
+
+  font-size: 15px;
+
+  background: white;
+
+}
+
+
+/* =========================
+SEND BUTTON
+========================= */
+
+.chat-send-btn{
+
+  background: #2e7d32;
+
+  min-width: 90px;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px 24px;
+
+  border-radius: 30px;
+
+  font-size: 16px;
+
+  font-weight: 500;
+
+  transition: 0.3s ease;
+
+}
+
+
+.chat-send-btn:hover{
+
+  background: #1b5e20;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+
+}
+
+
+.chat-send-btn:active{
+
+  transform: scale(0.97);
+
+}
+
+
+/* =========================
+EMPTY CHAT
+========================= */
+
+.empty-chat{
+
+  flex: 1;
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  text-align: center;
+
+  color: #666;
+
+}
+
+
+.empty-icon{
+
+  font-size: 90px;
+
+  margin-bottom: 20px;
+
+}
+
+
+.empty-chat h2{
+
+  font-size: 48px;
+
+  color: #5d4037;
+
+  margin-bottom: 12px;
+
+}
+
+
+.empty-chat p{
+
+  font-size: 18px;
+
+  color: #777;
+
+}
+
+
+/* =========================
+MOBILE BACK BUTTON
+========================= */
+
+.mobile-back-btn{
+
+  display: none;
+
+}
+
+
+/* =========================
+TABLET RESPONSIVE
+========================= */
+
+@media(max-width: 1200px){
+
+  .chat-sidebar{
+
+    width: 300px;
+
+    min-width: 300px;
+
+  }
+
+}
+
+
+/* =========================
+LAPTOP RESPONSIVE
+========================= */
+
+@media(max-width: 992px){
+
+  .kisantalk-container{
+
+    height: calc(100vh - 75px);
+
+  }
+
+  .chat-sidebar{
+
+    width: 280px;
+
+    min-width: 280px;
+
+  }
+
+}
+
+
+/* =========================
+MOBILE RESPONSIVE
+========================= */
+
+@media(max-width: 768px){
+
+  .kisantalk-container{
+
+    height: calc(100vh - 75px);
+
+    border-radius: 0;
+
+  }
+
+
+  .chat-sidebar{
+
+    width: 100%;
+
+    max-width: 100%;
+
+  }
+
+
+  .chat-sidebar.hide-mobile{
+
+    display: none;
+
+  }
+
+
+  .chat-area{
+
+    display: none;
+
+  }
+
+
+  .chat-area.show-mobile-chat{
+
+    display: flex;
+
+    width: 100%;
+
+  }
+
+
+  .mobile-back-btn{
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    border-radius: 50%;
+
+    background: #f1f5ef;
+
+    cursor: pointer;
+
+    font-size: 22px;
+
+    margin-right: 8px;
+
+  }
+
+
+  .sidebar-header{
+
+    padding: 16px;
+
+  }
+
+
+  .sidebar-header h2{
+
+    font-size: 1.8rem;
+
+  }
+
+
+  .farmer-name{
+
+    font-size: 18px;
+     margin: 0;
+
+  flex: 1;
+
+  }
+
+
+  .farmer-avatar{
+
+    width: 50px;
+
+    height: 50px;
+
+    font-size: 24px;
+
+  }
+
+
+  .chat-message{
+
+    max-width: 80%;
+
+  }
+
+
+  .empty-chat h2{
+
+    font-size: 34px;
+
+  }
+
+
+  .empty-chat p{
+
+    font-size: 16px;
+
+  }
+
+}
