@@ -4,12 +4,7 @@
 
 <div class="modules-grid">
 
-  <!-- Marketplace -->
-  <div class="module-card" onclick="window.location.href='/marketplace'" style="cursor:pointer;">
-    <div class="icon">🛒</div>
-    <h5><%= __('home.marketplace_title') %></h5>
-    <p><%= __('home.marketplace_desc') %></p>
-  </div>
+
 
 <% if (user && user.role === 'farmer') { %>
 
@@ -21,15 +16,10 @@
       <p><%= __('home.news_desc') %></p>
     </div>
 
-    <!-- Government Schemes -->
-    <div class="module-card" onclick="window.location.href='/schemes'" style="cursor:pointer;">
-      <div class="icon">📜</div>
-      <h5><%= __('home.schemes_title') %></h5>
-      <p><%= __('home.schemes_desc') %></p>
-    </div>
+  
 
     <!-- KrushiMitra -->
-    <div class="module-card" onclick="window.location.href='/krushimitra'" style="cursor:pointer;">
+    <div class="module-card" onclick="window.location.href='https://krushimitra-chatbot-aooyd80kh-shubhamj-18.vercel.app'" style="cursor:pointer;">
       <div class="icon">🤖</div>
       <h5><%= __('home.krushimitra_title') %></h5>
       <p><%= __('home.krushimitra_desc') %></p>
@@ -49,6 +39,20 @@
       <p><%= __('home.kisantalk_desc') %></p>
     </div>
 
+      <!-- Government Schemes -->
+    <div class="module-card" onclick="window.location.href='https://krushi-setu-govt-schemes.vercel.app'" style="cursor:pointer;">
+      <div class="icon">📜</div>
+      <h5><%= __('home.schemes_title') %></h5>
+      <p><%= __('home.schemes_desc') %></p>
+    </div>
+
   <% } %>
+
+    <!-- Marketplace -->
+  <div class="module-card" onclick="window.location.href='/marketplace'" style="cursor:pointer;">
+    <div class="icon">🛒</div>
+    <h5><%= __('home.marketplace_title') %></h5>
+    <p><%= __('home.marketplace_desc') %></p>
+  </div>
 
 </div>

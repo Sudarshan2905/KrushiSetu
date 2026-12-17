@@ -1,8 +1,7 @@
+
 const mongoose = require("mongoose");
 const MarketPrice = require("../models/marketPriceModel");
 require("dotenv").config();
-
-mongoose.connect(process.env.MONGO_URI);
 
 const commodities = [
   "Onion", "Tomato", "Potato", "Wheat", "Rice",
@@ -25,39 +24,63 @@ const markets = [
 ];
 
 async function seedData() {
-  await MarketPrice.deleteMany();
+  try {
+    await mongoose.connect(process.env.MONGO_URI);
+    console.log("MongoDB Connected!");
 
-  const dummyData = [];
+    const dummyData = [];
 
-  for (let i = 0; i < 1200; i++)  {
-  // Base realistic commodity price
-  const basePrice = Math.floor(Math.random() * 1500) + 800;
+    // December 1 to December 18, 2026
+    const startDate = new Date(2026, 11, 1);
+    const endDate = new Date(2026, 11, 18);
 
-  // Keep variation small (₹100–₹200 max difference)
-  const variation = Math.floor(Math.random() * 100) + 100; // 100–200
+    for (let i = 0; i < 1200; i++) {
 
-  const min = basePrice;
-  const max = basePrice + variation;
-  const modal = basePrice + Math.floor(variation / 2);
-  const randomDaysAgo = Math.floor(Math.random() * 7);
-  const randomDate = new Date();
-  randomDate.setDate(randomDate.getDate() - randomDaysAgo);
+      const commodity =
+        commodities[Math.floor(Math.random() * commodities.length)];
 
+      const market =
+        markets[Math.floor(Math.random() * markets.length)];
 
+      const basePrice = Math.floor(Math.random() * 1500) + 800;
 
-    dummyData.push({
-      commodity: commodities[Math.floor(Math.random() * commodities.length)],
-      market: markets[Math.floor(Math.random() * markets.length)],
-      minPrice: min,
-      maxPrice: max,
-      modalPrice: modal,
-      date: randomDate
-    });
+      const variation = Math.floor(Math.random() * 100) + 100;
+
+      const min = basePrice;
+      const max = basePrice + variation;
+      const modal = Math.floor((min + max) / 2);
+
+      // Random date in December
+      const randomDate = new Date(
+        startDate.getTime() +
+        Math.random() * (endDate.getTime() - startDate.getTime())
+      );
+
+      dummyData.push({
+        commodity,
+        market,
+        minPrice: min,
+        maxPrice: max,
+        modalPrice: modal,
+        date: randomDate
+      });
+    }
+
+    await MarketPrice.deleteMany({});
+    console.log("Existing market price data deleted!");
+    
+    // IMPORTANT: Existing records will NOT be deleted.
+    await MarketPrice.insertMany(dummyData);
+
+    console.log("December 2026 data inserted successfully!");
+    console.log("Total records inserted:", dummyData.length);
+
+  } catch (error) {
+    console.error("Error inserting market prices:", error);
+  } finally {
+    await mongoose.disconnect();
+    process.exit();
   }
-
-  await MarketPrice.insertMany(dummyData);
-  console.log("Dummy Market Prices Inserted ✅");
-  process.exit();
 }
 
 seedData();

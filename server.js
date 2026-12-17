@@ -239,7 +239,7 @@ const sideBusinessRoutes =
 
 app.use("/side-business", sideBusinessRoutes);
 
-app.use('/schemes', require('./routes/schemes'));
+
 
 // ==============================
 // KISANTALK CHAT ROUTE
